@@ -1,0 +1,82 @@
+{
+  "createRequest": {
+    "venueSlug": "demo-arena",
+    "facilitySlug": "demo-court",
+    "startsAt": "2027-01-04T02:30:00Z"
+  },
+  "createHeaders": {
+    "Idempotency-Key": "5d10baf9-4e6d-4cd0-8bd9-f9a09f7a847f"
+  },
+  "confirmation": {
+    "reference": "SS-86DC230C2F5945ED9237602C2906D0C1",
+    "status": "confirmed",
+    "venue": { "slug": "demo-arena", "name": "Demo Arena" },
+    "facility": { "slug": "demo-court", "name": "Demo Badminton Court" },
+    "timeZone": "Asia/Kolkata",
+    "date": "2027-01-04",
+    "localStartsAt": "2027-01-04T08:00:00+05:30",
+    "localEndsAt": "2027-01-04T08:30:00+05:30",
+    "startsAt": "2027-01-04T02:30:00+00:00",
+    "endsAt": "2027-01-04T03:00:00+00:00",
+    "createdAt": "2027-01-04T00:00:00+00:00",
+    "cancelUntil": "2027-01-04T00:30:00+00:00",
+    "cancelledAt": null,
+    "cancellationReason": ""
+  },
+  "cancelRequest": { "reason": "Schedule changed" },
+  "cancelled": {
+    "reference": "SS-86DC230C2F5945ED9237602C2906D0C1",
+    "status": "cancelled",
+    "venue": { "slug": "demo-arena", "name": "Demo Arena" },
+    "facility": { "slug": "demo-court", "name": "Demo Badminton Court" },
+    "timeZone": "Asia/Kolkata",
+    "date": "2027-01-04",
+    "localStartsAt": "2027-01-04T08:00:00+05:30",
+    "localEndsAt": "2027-01-04T08:30:00+05:30",
+    "startsAt": "2027-01-04T02:30:00+00:00",
+    "endsAt": "2027-01-04T03:00:00+00:00",
+    "createdAt": "2027-01-04T00:00:00+00:00",
+    "cancelUntil": "2027-01-04T00:30:00+00:00",
+    "cancelledAt": "2027-01-04T00:20:00+00:00",
+    "cancellationReason": "Schedule changed"
+  },
+  "bookingAvailability": {
+    "venueSlug": "demo-arena",
+    "facilitySlug": "demo-court",
+    "date": "2027-01-04",
+    "timeZone": "Asia/Kolkata",
+    "participantCapacity": 4,
+    "bookableUnits": 1,
+    "slotMinutes": 30,
+    "mode": "reservation_aware",
+    "status": "available",
+    "effectiveHours": [{ "opensMinute": 480, "closesMinute": 540 }],
+    "bookableCount": 1,
+    "slots": [
+      {
+        "startsAt": "2027-01-04T02:30:00+00:00",
+        "endsAt": "2027-01-04T03:00:00+00:00",
+        "localStartsAt": "2027-01-04T08:00:00+05:30",
+        "localEndsAt": "2027-01-04T08:30:00+05:30",
+        "scheduleEligible": true,
+        "policyEligible": true,
+        "occupied": true,
+        "bookable": false
+      },
+      {
+        "startsAt": "2027-01-04T03:00:00+00:00",
+        "endsAt": "2027-01-04T03:30:00+00:00",
+        "localStartsAt": "2027-01-04T08:30:00+05:30",
+        "localEndsAt": "2027-01-04T09:00:00+05:30",
+        "scheduleEligible": true,
+        "policyEligible": true,
+        "occupied": false,
+        "bookable": true
+      }
+    ]
+  },
+  "slotOccupied": {
+    "code": "slot_occupied",
+    "message": "Another reservation occupies this time."
+  }
+}

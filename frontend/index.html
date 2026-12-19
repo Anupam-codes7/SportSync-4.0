@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore sports and find your next move with SportSync, the athlete’s operating system." />
+    <meta name="theme-color" content="#090b10" data-light="#F5F5F0" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=14" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=14" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=14" />
+    <script>
+      {
+        let preference = 'dark';
+        try {
+          const saved = localStorage.getItem('sportsync-theme');
+          if (saved === 'light' || saved === 'dark' || saved === 'system') preference = saved;
+        } catch { /* Keep the default when storage is unavailable. */ }
+        const resolved = preference === 'system'
+          ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : preference;
+        const root = document.documentElement;
+        if (location.pathname !== '/') root.dataset.nonHomeEntry = '';
+        const detail = /^\/sports\/([^/]+)\/*$/i.exec(location.pathname);
+        const membership = /^\/memberships(?:\/([a-z0-9-]+))?\/*$/i.exec(location.pathname);
+        if (membership) {
+          const venue = new URLSearchParams(location.search).get('venue');
+          const query = new URLSearchParams({ ...(!membership[1] && { limit: '50' }), ...(venue && { venue }) });
+          const preload = document.createElement('link');
+          preload.rel = 'preload';
+          preload.as = 'fetch';
+          preload.crossOrigin = 'anonymous';
+          preload.href = '/api/v1/membership-plans/' + (membership[1] ? membership[1] + '/' : '') + (query.size ? '?' + query : '');
+          document.head.append(preload);
+        }
+        if (/^\/sports\/*$/i.test(location.pathname)) {
+          const preload = document.createElement('link');
+          preload.rel = 'preload';
+          preload.as = 'fetch';
+          preload.crossOrigin = 'anonymous';
+          preload.href = '/api/v1/sports/?';
+          document.head.append(preload);
+          const lead = document.createElement('link');
+          lead.rel = 'preload';
+          lead.as = 'image';
+          lead.imageSrcset = '/media/cricket-spotlight-small.webp 480w, /media/cricket-spotlight.webp 930w';
+          lead.imageSizes = '(max-width: 700px) 94vw, 62vw';
+          document.head.append(lead);
+        }
+        const facilityEntry = /^\/(?:facilities|venues)(?:\/|$)/i.test(location.pathname);
+        if (facilityEntry) {
+          const facility = /^\/venues\/([^/]+)\/facilities\/([^/]+)(?:\/book)?\/*$/i.exec(location.pathname);
+          if (facility) {
+            try {
+              const [, venue, resource] = facility.map((part) => encodeURIComponent(decodeURIComponent(part)));
+              const preload = document.createElement('link');
+              preload.rel = 'preload';
+              preload.as = 'fetch';
+              preload.crossOrigin = 'anonymous';
+              preload.href = '/api/v1/venues/' + venue + '/facilities/' + resource + '/';
+              document.head.append(preload);
+            } catch { /* The router handles invalid URL encoding. */ }
+          }
+        }
+        if (detail) {
+          try {
+            const slug = decodeURIComponent(detail[1]);
+            const preload = document.createElement('link');
+            preload.rel = 'preload';
+            preload.as = 'fetch';
+            preload.crossOrigin = 'anonymous';
+            preload.href = '/api/v1/sports/' + encodeURIComponent(slug) + '/';
+            document.head.append(preload);
+            const images = {} /* sport-detail-images */;
+            const artwork = Object.hasOwn(images, slug) ? images[slug] : undefined;
+            if (artwork) {
+              const image = document.createElement('link');
+              image.rel = 'preload';
+              image.as = 'image';
+              if (artwork.srcSet) {
+                image.imageSrcset = artwork.srcSet;
+                image.imageSizes = artwork.sizes;
+              } else {
+                image.href = artwork.src;
+              }
+              document.head.append(image);
+            }
+          } catch { /* The router handles invalid URL encoding. */ }
+        }
+        root.dataset.themePreference = preference;
+        root.dataset.theme = resolved;
+        const chrome = document.querySelector('meta[name="theme-color"]');
+        if (resolved === 'light') chrome.content = chrome.dataset.light;
+        root.style.backgroundColor = chrome.content;
+      }
+    </script>
+    <style>html[data-non-home-entry] #root { display: none; }</style>
+    <title>SportSync | The Athlete’s Operating System</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      {
+        const root = document.documentElement;
+        if ('nonHomeEntry' in root.dataset) {
+          // The production fallback contains the prerendered home page.
+          document.getElementById('root').replaceChildren();
+          delete root.dataset.nonHomeEntry;
+        } else {
+          const picker = document.getElementById('sportsync-theme');
+          if (picker) picker.value = root.dataset.themePreference;
+        }
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

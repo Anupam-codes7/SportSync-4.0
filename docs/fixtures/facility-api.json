@@ -1,0 +1,59 @@
+{
+  "venueDetail": {
+    "slug": "demo-velocity-arena",
+    "name": "Velocity Arena Demo",
+    "description": "Synthetic example venue for frontend integration.",
+    "timeZone": "Asia/Kolkata",
+    "isSynthetic": true,
+    "sports": [{ "slug": "badminton", "name": "Badminton" }]
+  },
+  "facilityList": {
+    "facilities": [{
+      "slug": "badminton-court",
+      "name": "Badminton court",
+      "description": "Synthetic indoor court.",
+      "venue": { "slug": "demo-velocity-arena", "name": "Velocity Arena Demo" },
+      "timeZone": "Asia/Kolkata",
+      "isSynthetic": true,
+      "type": "court",
+      "participantCapacity": 4,
+      "bookableUnits": 1,
+      "slotMinutes": 30,
+      "amenities": ["Indoor court", "Equipment storage"],
+      "image": null,
+      "imageAlt": null,
+      "sports": [{ "slug": "badminton", "name": "Badminton" }],
+      "operatingHours": [{ "weekday": 0, "opensMinute": 420, "closesMinute": 480 }]
+    }],
+    "count": 1,
+    "next": null,
+    "previous": null
+  },
+  "available": {
+    "venueSlug": "demo-velocity-arena",
+    "facilitySlug": "badminton-court",
+    "date": "2027-01-04",
+    "timeZone": "Asia/Kolkata",
+    "participantCapacity": 4,
+    "bookableUnits": 1,
+    "slotMinutes": 30,
+    "mode": "schedule_only",
+    "status": "available",
+    "effectiveHours": [{ "opensMinute": 420, "closesMinute": 480 }],
+    "slots": [
+      {
+        "startsAt": "2027-01-04T01:30:00+00:00",
+        "endsAt": "2027-01-04T02:00:00+00:00",
+        "localStartsAt": "2027-01-04T07:00:00+05:30",
+        "localEndsAt": "2027-01-04T07:30:00+05:30"
+      },
+      {
+        "startsAt": "2027-01-04T02:00:00+00:00",
+        "endsAt": "2027-01-04T02:30:00+00:00",
+        "localStartsAt": "2027-01-04T07:30:00+05:30",
+        "localEndsAt": "2027-01-04T08:00:00+05:30"
+      }
+    ]
+  },
+  "invalidDate": { "date": ["Provide one date in YYYY-MM-DD format."] }
+}

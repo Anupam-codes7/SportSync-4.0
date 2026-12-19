@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SportSync verification</title></head>
+<body><main>
+<h1>SportSync verification</h1>
+{% if recovery_codes %}
+<p>Save these single-use recovery codes in a secure place. They appear only once.</p>
+<ul>{% for code in recovery_codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+<a href="{{ destination }}">Continue to SportSync</a>
+{% elif expired %}
+<p>Sign in again to start enrollment.</p>
+{% else %}
+{% if secret %}<p>Add this key to your authenticator as a time-based account.</p><p><code>{{ secret }}</code></p>{% endif %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+{% csrf_token %}
+{% if require_password %}<p><label>Current password <input type="password" name="password" autocomplete="current-password" required></label></p>{% endif %}
+<p><label>Authenticator or recovery code <input name="code" maxlength="24" autocomplete="one-time-code" required></label></p>
+<button type="submit">Verify</button>
+</form>
+{% endif %}
+<form method="post">{% csrf_token %}<button type="submit" name="action" value="cancel">Sign out</button></form>
+</main></body></html>

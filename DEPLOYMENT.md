@@ -1,0 +1,37 @@
+# SportSync deployment and release status
+
+For the proposed non-commercial academic demo, use the [Phase 12.5.8A provider configuration](docs/PHASE_12_5_8A_DEPLOYMENT_INFRASTRUCTURE.md). It records the Render command, Vercel route order, Linux MySQL TLS acceptance criteria and remaining approval gates.
+
+See the [Phase 12.2 release blocker matrix](docs/PHASE_12_2_SECURITY.md) for privileged MFA enrollment and recovery, the required remote MySQL CA file, and the staged HSTS rollout.
+
+The [Phase 12.5.8B.1 report](docs/PHASE_12_5_8B_1_PRODUCTION_AUTH.md) documents the opt-in production identity policy, operator bootstrap, trusted ingress requirements and outstanding publication gates.
+
+The [Phase 12.5.8B.2 report](docs/PHASE_12_5_8B_2_PRODUCTION_WORKFLOWS.md) documents the workflow switches, synthetic academic dataset, endpoint access rules, manual MySQL migration procedure and publication audit. Hosted verification remains pending.
+
+Public production readiness remains **blocked**. Phase 12 prepared the frontend configuration and checked production-mode Django settings locally.
+
+Phase 12.1 added optional SMTP configuration using STARTTLS. Configure an approved relay host, a verified sender and paired credentials through the [environment template](.env.example), then verify registration and password-reset delivery on the release environment. SMTP configuration alone leaves the identity release gate closed. See the [current readiness report](docs/PHASE_12_1_READINESS.md).
+
+## Vercel frontend
+
+Use `frontend` as the project root, Vite as the preset, Node.js 24, `npm ci` for installation, `npm run build` for the build and `dist` as the output directory. Commit the existing npm lockfile with the reviewed frontend checkpoint. The [Vercel configuration](frontend/vercel.json) serves real files first, routes extensionless UI deep links to the React entry point and returns a 404 for API, admin and health paths until a real upstream is configured. The frontend uses relative API URLs and requires no Vite secrets or API environment variable. [Vercel rewrites](https://vercel.com/docs/routing/rewrites)
+
+Before an integrated preview, approve a Django HTTPS origin and a single canonical public origin. Prefer routing the public host’s `/api/*` and `/healthz/` to Django through a trusted same-origin gateway, with the frontend served by Vercel. A Vercel external rewrite can also proxy those paths after the upstream hostname is known. In that setup, place the upstream routes ahead of the API 404 rule and verify actual `Host`, forwarded protocol, `Origin`, CSRF and `Set-Cookie` handling on the approved host. Keep Django Admin restricted on its own administrative hostname or network. Keep `/api/v1/clubs/media/` on the API path. Verify asset paths, direct navigation and refresh for a sport, club, booking and account route on the approved deployment. [Vercel external rewrites](https://vercel.com/docs/routing/rewrites)
+
+Use the exact canonical frontend origin in Google Cloud. For the integrated deployment, confirm session and CSRF cookies, the Strict HttpOnly JWT refresh cookie, reload, cross-tab rotation and logout with real browsers over HTTPS. The existing production release gate closes auth, private workflows and Django Admin even when valid hosting is configured. Opening it requires explicit review of privileged MFA, recovery and external integrations. [Authentication setup](AUTHENTICATION_SETUP.md)
+
+## Hosting and approval
+
+- For a ₹0 academic demonstration, use local Django and isolated MySQL with the built frontend. Vercel Hobby may serve an approved personal, non-commercial static preview. The commercial club platform requires plan and usage review before adoption. [Vercel Hobby terms and limits](https://vercel.com/docs/plans/hobby)
+- An approved integrated pilot needs a Django-compatible WSGI host and durable MySQL 8.4 with backups. Render free web services can host a temporary Python demonstration with suitable supported Python versions, but spin down, use ephemeral storage and block standard outbound SMTP ports. Their free databases are Postgres, so the free bundle does not meet this project's MySQL requirement. Treat minimum cost, supported Python, durable storage, backup retention and MySQL connectivity as provider decisions before launch. [Render free service limits](https://render.com/docs/free) · [Render MySQL hosting](https://render.com/docs/deploy-mysql)
+- On an approved backend, collect Django static files, protect admin, serve public and private club images through the existing authorization-aware endpoint, and size backups for image bytes stored in MySQL. Configure HTTPS, least-privilege runtime and migration roles, database TLS where required, health checks, sanitized logging, monitoring, external mail, and a tested restore procedure. [Django deployment checklist](https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/) · [Database setup](DATABASE_SETUP.md)
+
+## Release sequence
+
+1. Build the frontend with `npm ci` and `npm run build` in `frontend`. Serve `frontend/dist`, with SPA fallback for UI routes only. Route `/api/`, `/healthz/` and the restricted Django admin separately. The Vite preview is for local validation.
+2. Install the pinned backend requirements into the deployed environment. Configure a production WSGI server for `config.wsgi:application`, with the Django backend directory on the import path. Collect static files into the configured `STATIC_ROOT`. Verify the deployed routes and media. [Django deployment checklist](https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/)
+3. Set `SPORTSYNC_DEBUG=0`, a strong `SPORTSYNC_SECRET_KEY`, exact `SPORTSYNC_ALLOWED_HOSTS` and the dedicated remote MySQL variables. Keep credentials in the approved server-side secret configuration. An optional independent JWT key needs at least 32 bytes. The isolated profile selector is rejected outside development.
+4. Serve the UI and API on the same HTTPS origin. If a trusted proxy terminates TLS, configure it to strip untrusted forwarding headers before enabling `SPORTSYNC_TRUST_PROXY_HTTPS=1`. Use exact HTTPS CSRF origins only when required. The existing session and refresh security policies apply, and the repository adds no cross-origin CORS allowance. Verify TLS and domain-wide HSTS decisions on the final domain.
+5. Back up the approved database and verify restore on a separate target before applying migrations. Monitor liveness, readiness, auth failure rates and sanitized application logs. Do not log cookies, access headers, request bodies or identity proofs. Rehearse previous-version rollout and database recovery. [Database setup](DATABASE_SETUP.md)
+
+After the user approves a Git checkpoint, review and stage explicit paths in logical groups. A practical sequence is the previously approved visual baseline, the Phase 12 owner workflows and regression tests, then admin, deployment and documentation. Review each staged group with `git add --patch -- <reviewed-paths>`, `git diff --cached --stat`, `git diff --cached --check` and `git diff --cached`. After approval, commit with `git commit -m "<reviewed checkpoint message>"` and push the separately approved branch with `git push -u origin <approved-branch>`. A connected repository can generate previews on branch pushes and publish updates from the selected production branch. Confirm the connection, branch and deployment policy before any push. [Vercel Git integration](https://vercel.com/docs/git)

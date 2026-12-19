@@ -1,0 +1,41 @@
+.attendance-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+.attendance-counts > div {
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 2px solid var(--action-primary);
+}
+.attendance-counts dt { color: var(--text-secondary); font: var(--type-caption); }
+.attendance-counts dd { margin: .25rem 0 0; font: var(--type-scoreboard); }
+.attendance-timing { color: var(--text-secondary); padding-block: var(--space-2); }
+.attendance-timing strong { color: var(--text-primary); }
+.attendance-decision, .attendance-lookup-result { display: grid; justify-items: start; gap: .45rem; }
+.attendance-decision { margin-block: .55rem; }
+.coaching-page .attendance-select { display: flex; align-items: center; gap: .4rem; margin-top: .35rem; min-height: 2.75rem; }
+.attendance-table .coaching-actions { gap: .45rem; }
+.attendance-table .button { min-height: 2.75rem; padding: .45rem .65rem; font: var(--type-caption); }
+.attendance-table details { margin-top: .45rem; }
+.attendance-table summary { cursor: pointer; color: var(--link); }
+.attendance-recent { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.attendance-recent li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; padding: .45rem .8rem; background: var(--surface); border: 1px solid var(--border-subtle); }
+.attendance-recent .attendance-decision { display: flex; flex-wrap: wrap; align-items: center; }
+.attendance-confirmation {
+  margin-block: var(--space-3);
+  padding: var(--space-3);
+  border-inline-start: 3px solid var(--status-success-text);
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  animation: attendance-confirmation 220ms var(--ease-out);
+}
+@keyframes attendance-confirmation {
+  from { opacity: .55; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .attendance-confirmation { animation: none; }
+}

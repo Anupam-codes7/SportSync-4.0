@@ -1,0 +1,10 @@
+.kinetic-line { display: block; overflow: clip; padding-block: .06em .12em; }
+.kinetic-line + .kinetic-line { margin-block-start: -.13em; }
+.kinetic-line > span { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-line > span { animation: kinetic-rise var(--motion-section) var(--ease-premium) both; }
+  .kinetic-line:nth-child(2) > span { animation-delay: 95ms; }
+}
+
+@keyframes kinetic-rise { from { transform: translateY(112%); } to { transform: none; } }

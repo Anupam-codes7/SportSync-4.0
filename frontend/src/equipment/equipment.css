@@ -1,0 +1,27 @@
+.equipment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-4); }
+.equipment-card { min-width: 0; border: 1px solid var(--border-subtle); border-block-start: 3px solid var(--action-primary); background: var(--surface); }
+.equipment-card:focus-within { border-color: var(--border-control); }
+.equipment-copy { display: grid; gap: var(--space-2); padding: var(--space-5); }
+.equipment-copy h2 a { font: inherit; }
+.equipment-detail { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: var(--space-5); margin-block: var(--space-5); }
+.spin-stage { margin: 0; overflow: hidden; display: grid; place-items: center; position: relative; background: var(--photo-bg); color: var(--photo-text); }
+.spin-stage::before { content: ''; position: absolute; inset: 12% 9%; border: 1px solid var(--photo-track); transform: skewX(-12deg); pointer-events: none; }
+.spin-stage canvas { display: block; position: relative; width: 100%; height: auto; touch-action: pan-y; cursor: grab; }
+.spin-stage canvas:active { cursor: grabbing; }
+.equipment-card canvas { cursor: default; }
+.spin-stage figcaption { position: absolute; bottom: var(--space-3); left: var(--space-3); padding: .3rem .5rem; background: var(--photo-bg); font: var(--type-caption); }
+.spin-stage img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .equipment-card .spin-stage img { transition: transform var(--motion-section) var(--ease-premium); }
+  .equipment-card:hover .spin-stage img { transform: scale(1.045); }
+}
+.equipment-placeholder { min-height: 12rem; padding: var(--space-4); text-align: center; }
+.spin-viewer > .coaching-actions, .equipment-hotspots { margin-block: var(--space-3); }
+.equipment-hotspots > p { margin-top: var(--space-2); }
+.equipment-hotspots [aria-pressed='true'] { border-color: var(--link); }
+.equipment-dialog { width: min(29rem, calc(100% - 2rem)); padding: var(--space-5); background: var(--surface); color: var(--text-primary); border: 1px solid var(--border-control); }
+.equipment-dialog::backdrop { background: var(--dialog-backdrop); }
+.equipment-dialog p { margin-block: var(--space-3); }
+.equipment-page details > summary { cursor: pointer; color: var(--link); margin-block: .4rem; }
+.equipment-page .equipment-inline { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
+@media (max-width: 800px) { .equipment-detail { grid-template-columns: minmax(0, 1fr); } }

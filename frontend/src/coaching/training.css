@@ -1,0 +1,33 @@
+.training-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+.training-panel {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 2px solid var(--action-primary);
+  min-width: 0;
+}
+.training-status { display: flex; flex-wrap: wrap; gap: .45rem .75rem; align-items: center; margin-block: .45rem; }
+.training-form { display: grid; gap: var(--space-3); width: min(100%, 27rem); }
+.training-events { margin: .5rem 0; padding-inline-start: 1.1rem; }
+.training-events li + li { margin-block-start: .45rem; }
+.training-dialog {
+  box-sizing: border-box;
+  width: min(29rem, calc(100% - 2rem));
+  padding: var(--space-5);
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+}
+.training-dialog::backdrop { background: var(--dialog-backdrop); }
+.training-dialog form { display: grid; gap: var(--space-4); }
+.training-dialog label { width: 100%; }
+.training-panel ul { margin-block: 0; padding-inline-start: 1.25rem; }

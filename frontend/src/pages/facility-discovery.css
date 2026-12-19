@@ -1,0 +1,202 @@
+.facility-page { padding-block: clamp(1rem, 3vw, 2.75rem) 3.5rem; }
+.facility-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.1rem, 3.3vw, 3rem);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: .22rem solid var(--brand-primary);
+  background: var(--surface);
+}
+.facility-intro h1, .facility-detail-copy h1 { font: var(--type-display-md); text-transform: uppercase; margin-block: .42rem .7rem; overflow-wrap: anywhere; }
+.facility-intro > p:last-of-type, .facility-detail-copy > p:not(.facility-kicker) { color: var(--text-secondary); max-width: 57ch; }
+.facility-intro svg {
+  position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%;
+  fill: none; stroke: var(--brand-secondary); opacity: .18;
+}
+.facility-filter-panel {
+  margin-block: 1rem .65rem; border: 1px solid var(--border-subtle); background: var(--surface);
+  padding: clamp(.8rem, 2.25vw, 1.4rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: .7rem 1rem;
+}
+.facility-search, .facility-filter-panel label, .facility-date-control label { display: grid; gap: .35rem; min-width: 0; font: var(--type-form-label); }
+.facility-search > div { display: flex; gap: .45rem; }
+.facility-search .button { min-height: 2.75rem; padding: .55rem .85rem; }
+.facility-filter-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.facility-filter-panel :is(input, select), .facility-date-control input {
+  width: 100%; min-width: 0; min-height: 2.75rem; padding: .42rem .55rem;
+  border: 1px solid var(--border-control); border-radius: var(--round-control);
+  color: var(--input-text); background: var(--input-bg); font: var(--type-body-sm);
+}
+.facility-filter-panel input::placeholder { color: var(--input-placeholder); }
+.facility-filter-footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+.facility-page a:not(.button), .facility-link-button { color: var(--link); }
+.facility-filter-footer a, .facility-link-button, .facility-back, .facility-detail-copy a:not(.button), .facility-related a {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font: var(--type-nav);
+}
+.facility-page a:not(.button):hover, .facility-link-button:hover { text-decoration: underline; text-underline-offset: .22em; }
+.facility-link-button { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: .22em; }
+.facility-results { min-width: 0; }
+.facility-result-count { display: flex; align-items: center; min-height: 2.4rem; color: var(--text-secondary); font: var(--type-form-helper); }
+.facility-pending { min-block-size: 29rem; padding-block: .75rem; }
+.facility-pending span { display: block; margin-top: .65rem; height: 20rem; border: 1px solid var(--border-subtle); background: var(--surface); }
+.facility-notice { padding: 1.25rem; border: 1px solid var(--border-subtle); background: var(--surface); }
+.facility-notice .button { margin-top: .8rem; }
+.facility-section-heading { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: .65rem; }
+.facility-section-heading h2, .facility-information h2, .facility-venues-list h2 { font: var(--type-h2); overflow-wrap: anywhere; }
+.facility-controls, .facility-pagination { display: flex; align-items: center; gap: .55rem; }
+.facility-controls .button, .facility-date-control .button { min-width: 2.75rem; min-height: 2.75rem; padding: .5rem; }
+.facility-arrow-back { display: inline-grid; transform: rotate(180deg); }
+.facility-counter { min-width: 3.3rem; color: var(--text-secondary); font: var(--type-metadata); text-align: center; }
+.facility-pagination { justify-content: flex-end; margin-top: .9rem; }
+
+.arena-facility { margin-block: .4rem 2.25rem; }
+.arena-facility-layout { display: grid; grid-template-columns: minmax(11rem, .72fr) minmax(0, 3fr); gap: clamp(.6rem, 2vw, 1.5rem); }
+.arena-facility-rail { position: relative; min-width: 0; display: grid; align-items: center; }
+.arena-facility-tracks {
+  position: absolute; inset: .6rem auto .6rem 0; width: 32%; height: calc(100% - 1.2rem);
+  fill: none; stroke: var(--brand-secondary); stroke-opacity: .4; pointer-events: none;
+}
+.arena-facility-tracks .arena-facility-light {
+  stroke: var(--brand-primary); stroke-opacity: 1; stroke-dasharray: 1; animation: facility-draw 580ms var(--ease-out) both;
+}
+.arena-facility-tabs { min-width: 0; display: grid; gap: .35rem; padding: .5rem .4rem .5rem .6rem; }
+.arena-facility-tabs button {
+  position: relative; isolation: isolate; display: grid; justify-items: start; gap: .18rem;
+  margin-inline-start: calc(var(--arc, 0) * 1.1rem);
+  min-height: 2.75rem; min-width: 0; padding: .48rem .6rem; border: 1px solid var(--border-control);
+  border-inline-start: 3px solid var(--border-control); border-radius: var(--round-control);
+  background: var(--surface); color: var(--text-primary); text-align: start; font: var(--type-form-label);
+  overflow-wrap: anywhere; transition: color var(--motion-fast), border-color var(--motion-fast), background-color var(--motion-fast);
+}
+.arena-facility-tabs small { color: var(--text-secondary); font: var(--type-form-helper); }
+.arena-facility-tabs button[aria-selected='true'] {
+  border-inline-start-color: var(--selected-indicator); background: var(--surface-elevated); color: var(--selected-text);
+}
+.arena-facility-tabs button:hover { border-color: var(--border-control-hover); }
+.arena-facility-panel, .facility-detail-hero {
+  min-width: 0; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  background: var(--surface); border: 1px solid var(--border-subtle);
+}
+.arena-facility-copy, .facility-detail-copy { min-width: 0; padding: clamp(1rem, 2.7vw, 2rem); display: grid; gap: .65rem; align-content: center; }
+.arena-facility-copy { animation: facility-title-in 270ms var(--ease-out) both; }
+.arena-facility-copy h3, .facility-slide h3 { font: var(--type-h2); overflow-wrap: anywhere; }
+.arena-facility-copy > p:not(.facility-kicker) { color: var(--text-secondary); }
+.facility-kicker { color: var(--brand-secondary); font: var(--type-form-label); letter-spacing: .06em; text-transform: uppercase; overflow-wrap: anywhere; }
+.facility-facts { margin: .25rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.facility-facts div { padding-block: .42rem; border-top: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
+.facility-facts dt { color: var(--text-secondary); font: var(--type-form-helper); }
+.facility-facts dd { margin: 0; font: var(--type-form-label); }
+.facility-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.facility-photo {
+  position: relative; isolation: isolate; margin: 0; min-block-size: 22rem; overflow: hidden;
+  background: repeating-linear-gradient(127deg, transparent 0 2.5rem, var(--photo-track) 2.55rem 2.6rem), var(--photo-bg);
+}
+.facility-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; animation: facility-photo-in 420ms var(--ease-out) both; }
+.facility-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--photo-bg) 76%, transparent), transparent 45%); pointer-events: none; }
+.facility-photo figcaption {
+  position: absolute; z-index: 1; inset: auto .65rem .65rem auto; max-width: calc(100% - 1.3rem);
+  padding: .28rem .5rem; font: var(--type-form-helper); color: var(--photo-text); background: var(--photo-bg);
+}
+
+.cinematic-facility { margin-block: 1.6rem; }
+.facility-gallery-stage {
+  position: relative; isolation: isolate; height: clamp(17rem, 39vw, 29rem);
+  background: var(--surface); border: 1px solid var(--border-subtle); overflow: hidden; touch-action: pan-y; user-select: none;
+}
+.facility-slide {
+  position: absolute; inset: .65rem 18%; min-width: 0; overflow: clip; border: 1px solid var(--photo-control-border);
+  background: var(--photo-bg); color: var(--photo-text);
+  transition: transform var(--motion-medium, 320ms) var(--ease-out), opacity var(--motion-fast);
+}
+.facility-slide .facility-photo { position: absolute; inset: 0; min-height: 0; }
+.facility-slide .facility-photo figcaption { inset: .5rem .5rem auto auto; }
+.facility-slide[data-offset='0'] { z-index: 2; transform: translateX(0) scale(1); box-shadow: 0 8px 20px rgb(0 0 0 / 25%); }
+.facility-slide[data-offset='-1'] { transform: perspective(55rem) translateX(-52%) rotateY(19deg) scale(.82); }
+.facility-slide[data-offset='1'] { transform: perspective(55rem) translateX(52%) rotateY(-19deg) scale(.82); }
+.facility-slide[aria-hidden='true'] { opacity: .58; pointer-events: none; }
+.facility-slide-copy {
+  position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(.75rem, 2.5vw, 1.7rem);
+  display: grid; justify-items: start; gap: .45rem;
+  background: linear-gradient(0deg, var(--photo-bg) 9%, color-mix(in srgb, var(--photo-bg) 85%, transparent) 58%, transparent);
+}
+.facility-slide-copy .facility-kicker { color: var(--photo-highlight); }
+.facility-slide-copy .button { margin-top: .1rem; }
+@media (hover: hover) and (pointer: fine) {
+  .facility-slide[data-offset='0']:hover { border-color: var(--photo-highlight); }
+  .facility-slide[data-offset='0']::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(118deg, transparent 32%, var(--photo-spotlight), transparent 72%);
+    transform: translateX(-100%); transition: transform 480ms var(--ease-out);
+  }
+  .facility-slide[data-offset='0']:hover::after { transform: translateX(100%); }
+}
+.facility-result-list, .facility-venues-list li, .facility-related {
+  border: 1px solid var(--border-subtle); background: var(--surface); padding: .8rem 1rem;
+}
+.facility-page summary { cursor: pointer; min-height: 2.75rem; align-content: center; color: var(--link); font: var(--type-form-label); }
+.facility-result-list ul, .facility-related ul, .facility-venues-list { list-style: none; margin: 0; padding: 0; }
+.facility-result-list li { display: flex; gap: .35rem 1rem; flex-wrap: wrap; align-items: center; padding-block: .3rem; border-top: 1px solid var(--border-subtle); }
+.facility-result-list a { padding-block: .5rem; }
+.facility-result-list span, .venue-sports { color: var(--text-secondary); }
+.facility-back { margin-bottom: .55rem; }
+.facility-detail-hero { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.facility-detail-copy .button { justify-self: start; }
+.facility-detail-body {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: .9rem; margin-block: 1rem;
+}
+.facility-information, .facility-availability { min-width: 0; background: var(--surface); border: 1px solid var(--border-subtle); padding: clamp(.85rem, 2.2vw, 1.5rem); }
+.facility-hours { margin-block: .45rem 1rem; }
+.facility-hours div { display: grid; grid-template-columns: minmax(5.5rem, .8fr) minmax(0, 1fr); gap: .4rem; border-bottom: 1px solid var(--border-subtle); padding: .45rem 0; }
+.facility-hours dd { margin: 0; text-align: end; color: var(--text-secondary); font: var(--type-form-helper); }
+.facility-amenities { padding-inline-start: 1.15rem; }
+.facility-availability > p { color: var(--text-secondary); }
+.facility-date-control { display: flex; flex-wrap: wrap; gap: .45rem; align-items: flex-end; margin-top: 1rem; }
+.facility-date-control label { flex: 1 1 8rem; max-width: 15rem; }
+.facility-date-notice, .facility-past-note { margin-top: .55rem; font: var(--type-form-helper); }
+.facility-slot-stage { margin-top: .75rem; min-height: 5.5rem; }
+.facility-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); padding: 0; list-style: none; gap: .5rem; }
+.facility-slots li {
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .22rem;
+  min-height: 2.75rem; padding: .42rem; color: var(--status-info-text); background: var(--status-info-bg);
+  border: 1px solid var(--status-info-border); font: var(--type-metadata);
+}
+.facility-slot-offset { flex: 1 0 100%; text-align: center; font: var(--type-form-helper); }
+.facility-related li { border-top: 1px solid var(--border-subtle); }
+.facility-venues-list { display: grid; gap: .75rem; }
+.facility-venues-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
+.venue-sports { padding-block: .8rem; }
+
+@keyframes facility-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes facility-title-in { from { opacity: .82; transform: translateY(.27rem); } to { opacity: 1; transform: none; } }
+@keyframes facility-photo-in { from { transform: scale(1.028); } to { transform: none; } }
+@media (max-width: 1000px) {
+  .arena-facility-panel { grid-template-columns: minmax(0, 1fr); }
+  .arena-facility-panel .facility-photo { min-block-size: clamp(12rem, 31vw, 19rem); }
+}
+@media (max-width: 760px) {
+  .facility-filter-panel, .arena-facility-layout, .facility-detail-hero, .facility-detail-body { grid-template-columns: minmax(0, 1fr); }
+  .arena-facility-tabs { grid-auto-flow: column; grid-auto-columns: minmax(8rem, max-content); overflow-x: auto; padding: .45rem; }
+  .arena-facility-tabs button { margin-inline-start: 0; max-width: 13rem; }
+  .arena-facility-tracks { width: 100%; height: 100%; transform: rotate(90deg) scale(.2, 1); }
+  .facility-detail-hero .facility-photo { min-block-size: clamp(12rem, 63vw, 24rem); grid-row: 1; }
+  .facility-slide { inset: .5rem 8%; }
+  .facility-slide[aria-hidden='true'] { display: none; }
+}
+@media (max-width: 540px) {
+  .facility-intro { min-block-size: 13rem; }
+  .facility-intro h1 { font-size: clamp(2rem, 8.5vw, 2.7rem); }
+}
+@media (max-width: 390px) {
+  .facility-filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facility-filter-fields > :nth-child(3) { grid-column: 1 / -1; }
+  .facility-slide { inset-inline: .5rem; }
+  .facility-actions .button { width: 100%; }
+}
+@media (max-width: 365px) {
+  .facility-intro { min-block-size: 14.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-facility-copy, .arena-facility-light, .facility-photo img { animation: none; }
+  .facility-slide::after { display: none; }
+}

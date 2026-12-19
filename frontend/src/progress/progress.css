@@ -1,0 +1,20 @@
+.progress-stack { display: grid; gap: var(--space-4); }
+.progress-columns, .progress-metrics { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.progress-metrics div { border-block-start: 2px solid var(--action-primary); padding-block: var(--space-2); }
+.progress-metrics dd { margin: 0; font-family: "Barlow Condensed", sans-serif; font-size: 2.25rem; }
+.participation-chart { list-style: none; padding: 0; }
+.participation-chart li { display: grid; gap: .65rem; grid-template-columns: 6rem minmax(2rem, 1fr) auto; align-items: center; }
+.participation-chart meter, .album-detail progress { width: 100%; accent-color: var(--action-primary); }
+.album-rail { display: flex; position: relative; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.5rem max(1rem, calc((100% - 14rem) / 2)); scrollbar-color: var(--border-control) var(--surface); cursor: grab; touch-action: pan-x pan-y; }
+.album-rail button { flex: 0 0 min(14rem, 80vw); display: grid; gap: .65rem; justify-items: center; scroll-snap-align: center; padding: 1.25rem .8rem; user-select: none; border: 1px solid var(--border-control); background: var(--surface); color: var(--text-primary); transform: perspective(600px) rotateY(-9deg) scale(.91); transition: transform 240ms ease; }
+.album-rail button[aria-pressed="true"] { border: 2px solid var(--link); transform: none; }
+.album-rail[data-dragging] { scroll-snap-type: none; cursor: grabbing; }
+.album-rail button:focus-visible { outline-offset: 4px; }
+.achievement-badge { width: 6rem; fill: none; stroke: currentColor; stroke-width: 2.5; color: var(--link); }
+.badge-frame { fill: var(--surface); stroke-width: 4; }
+[data-rarity="Rare"] .badge-frame { stroke-dasharray: 9 3; }
+[data-rarity="Epic"] .badge-frame { stroke-width: 7; }
+[data-rarity="Legendary"] .badge-frame { stroke-width: 8; stroke-dasharray: 20 3 3 3; }
+[data-state="locked"] .achievement-badge { color: var(--text-secondary); }
+.album-detail label { max-width: 28rem; display: block; }
+@media (prefers-reduced-motion: reduce) { .album-rail button { transition: none; transform: none; } }

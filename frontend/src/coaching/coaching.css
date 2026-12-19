@@ -1,0 +1,259 @@
+.coaching-page {
+  min-height: 70vh;
+  padding-block: clamp(2rem, 5vw, 5rem) var(--space-9);
+  overflow-wrap: anywhere;
+}
+.coaching-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 3px solid var(--sport-accent, var(--action-primary));
+  overflow: hidden;
+}
+.coaching-hero::after, .coach-profile-heading::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 37%;
+  content: '';
+  background: var(--sport-accent, var(--action-primary));
+  opacity: .13;
+  clip-path: polygon(63% 0, 68% 0, 19% 100%, 14% 100%, 57% 0, 60% 0, 10% 100%, 6% 100%, 50% 0);
+}
+.coaching-page h1 {
+  margin-block: .65rem;
+  font: var(--type-display-lg);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+.coaching-intro { max-width: 56ch; color: var(--text-secondary); font: var(--type-body-lg); }
+.coaching-page h2 { font: var(--type-h3); }
+.coaching-page h3 { font: var(--type-h4); }
+.coaching-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+  padding: var(--space-4);
+  background: var(--surface);
+  border-block: 1px solid var(--border-subtle);
+}
+.coaching-filters label { flex: 1 1 9rem; min-inline-size: 0; }
+.coaching-filters label:first-child { flex-basis: 12rem; }
+.coaching-page label { display: grid; gap: var(--space-1); font: var(--type-form-label); }
+.coaching-page :is(input:not([type='checkbox']), select, textarea) {
+  width: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.85rem;
+  padding: .55rem .7rem;
+  color: var(--text-primary);
+  background: var(--background);
+  border: 1px solid var(--border-control);
+  border-radius: var(--round-control);
+  font: var(--type-body-sm);
+}
+.coaching-page textarea { min-height: 6rem; resize: vertical; }
+.coaching-page .button { transition-property: transform; }
+.coaching-filters .button { min-block-size: 2.85rem; padding-block: .55rem; }
+.coaching-meta, .coaching-badge { color: var(--text-secondary); font: var(--type-metadata); }
+.coaching-notice { color: var(--text-muted); font: var(--type-caption); }
+.coaching-message { min-height: 10rem; padding-block: var(--space-5); }
+.coaching-message .button { margin-top: var(--space-3); }
+.coaching-link { display: inline-flex; align-items: center; gap: .45rem; width: fit-content; min-height: 2.75rem; color: var(--link); font-weight: var(--font-weight-label); }
+.coaching-link:hover, .programme-card h3 a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: .16em; }
+.coaching-link svg { flex: 0 0 auto; }
+.coaching-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; }
+.coach-grid, .programme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: var(--space-4); }
+.coach-card, .programme-card, .coach-profile-hero {
+  --sport-accent: var(--action-primary);
+  min-width: 0;
+}
+.coaching-page [data-sport='football'] { --sport-accent: #608cff; }
+.coaching-page [data-sport='badminton'] { --sport-accent: #ae88f9; }
+.coaching-page [data-sport='swimming'] { --sport-accent: #aab9ff; }
+.coaching-page [data-sport='athletics'] { --sport-accent: #e48a61; }
+.coach-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 3px solid var(--sport-accent);
+  animation: coaching-entrance 420ms var(--ease-out) both;
+}
+.coach-card:nth-child(even) { animation-delay: 70ms; }
+@keyframes coaching-entrance {
+  from { opacity: 0; transform: translateY(.7rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.coach-card-perspective { display: grid; perspective: 1100px; min-width: 0; }
+.coach-card-body {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-out);
+}
+.coach-card-body[data-expanded='true'] { transform: rotateY(180deg); }
+.coach-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  backface-visibility: hidden;
+}
+.coach-face[inert] { pointer-events: none; }
+.coach-front { display: flex; flex-direction: column; background: var(--surface); }
+.coach-front-copy, .coach-back { padding: var(--space-4); }
+.coach-front-copy { margin-top: auto; }
+.coach-name { margin-top: .3rem; font: var(--type-card-title-compact); }
+.coach-image { position: relative; isolation: isolate; margin: 0; background: var(--photo-bg); color: var(--photo-text); overflow: hidden; }
+.coach-front .coach-image { aspect-ratio: 4 / 4.15; }
+.coach-image img { width: 100%; height: 100%; object-fit: cover; object-position: var(--portrait-position, 53% 50%); transition: transform var(--motion-photo-hover) var(--ease-out); }
+.coaching-page [data-sport='athletics'] { --portrait-position: 58% 36%; }
+.coaching-page [data-sport='football'] { --portrait-position: 49% 43%; }
+.coaching-page [data-sport='swimming'] { --portrait-position: 57% 56%; }
+.coach-image figcaption {
+  position: absolute;
+  inset: auto auto .6rem .6rem;
+  max-width: calc(100% - 1.2rem);
+  padding: .25rem .5rem;
+  background: var(--photo-bg);
+  color: var(--photo-text);
+  font: var(--type-caption);
+}
+.coach-image-fallback { display: grid; place-items: center; min-height: 100%; padding: 1rem; color: var(--photo-text-secondary); }
+.coach-back {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transform: rotateY(180deg);
+  background: var(--surface);
+  background-image: linear-gradient(150deg, color-mix(in srgb, var(--sport-accent) 14%, transparent), transparent 37%);
+}
+.coach-back dl, .coach-back dd { margin: 0; }
+.coach-back dl { display: grid; gap: var(--space-3); }
+.coach-back dt { font: var(--type-form-label); }
+.coach-back dd { color: var(--text-secondary); font: var(--type-body-sm); }
+.coach-back .coaching-actions { margin-top: auto; }
+.coach-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: 3.15rem;
+  padding: .55rem var(--space-4);
+  border: 0;
+  border-block-start: 1px solid var(--border-subtle);
+  background: var(--secondary-bg);
+  color: var(--secondary-text);
+  text-align: start;
+  font: var(--type-nav);
+}
+.coach-toggle-icon { font-size: 1.35rem; line-height: 1; }
+.coach-toggle:hover { background: var(--secondary-hover); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .coach-card:hover .coach-image img { transform: scale(1.035); }
+  .coach-card:hover { border-inline-color: var(--sport-accent); }
+  .coach-card:hover .coach-back { background-image: linear-gradient(150deg, color-mix(in srgb, var(--sport-accent) 22%, transparent), transparent 50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coach-card { animation: none; }
+  .coach-card-body, .coach-card-body[data-expanded='true'], .coach-back { transform: none; }
+  .coach-face[inert] { visibility: hidden; }
+}
+.coaching-section { margin-top: var(--space-6); }
+.coaching-section > h2 { margin-bottom: var(--space-3); }
+.coaching-section > :is(p, blockquote, ul) { color: var(--text-secondary); white-space: pre-line; }
+.coaching-section ul { margin-block: .5rem 0; padding-inline-start: 1.15rem; }
+.coaching-section blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--action-primary); font: var(--type-body-lg); }
+.programme-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 3px solid var(--sport-accent);
+}
+.programme-card p:nth-of-type(2) { color: var(--text-secondary); }
+.coaching-badge {
+  display: inline-block;
+  padding: .2rem .45rem;
+  border: 1px solid var(--border-control);
+  background: var(--surface);
+  color: var(--text-primary);
+}
+.coaching-return { margin-bottom: var(--space-3); }
+.coach-profile-hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+.coach-profile-hero .coach-image { min-height: 23rem; }
+.coach-profile-hero img { position: absolute; inset: 0; }
+.coach-profile-heading {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 3px solid var(--sport-accent);
+}
+.coach-profile-heading .button { margin-top: var(--space-3); }
+.coaching-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1rem, 5vw, 4rem);
+}
+.coaching-columns > aside { border-inline-start: 1px solid var(--border-subtle); padding-inline-start: var(--space-5); }
+.coaching-demo { margin-block-start: var(--space-4); }
+.coaching-workspace-nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block: var(--space-4); }
+.coaching-workspace-nav [aria-current='page'] { text-decoration: underline; text-underline-offset: .25em; }
+.coaching-table-frame { overflow-x: auto; border: 1px solid var(--border-subtle); }
+.coaching-table { width: 100%; border-collapse: collapse; text-align: start; }
+.coaching-table caption { padding: var(--space-3) var(--space-4); text-align: start; font: var(--type-h4); }
+.coaching-table :is(th, td) { padding: .55rem var(--space-4); text-align: start; border-top: 1px solid var(--border-subtle); }
+.coaching-table th { color: var(--text-secondary); font: var(--type-form-label); }
+.coaching-table td { font: var(--type-body-sm); }
+.coaching-editor { display: grid; gap: var(--space-4); margin-block: var(--space-5); max-width: 55rem; }
+.coaching-editor fieldset { min-width: 0; margin: 0; padding: var(--space-4); border: 1px solid var(--border-subtle); }
+.coaching-editor legend { padding-inline: .35rem; font: var(--type-form-label); }
+.coaching-form-grid, .coaching-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-3); }
+.coaching-choices label { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+.coaching-choices input { width: 1.15rem; height: 1.15rem; accent-color: var(--action-primary); flex-shrink: 0; }
+.coaching-qualification { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: var(--space-3); align-items: end; margin-bottom: var(--space-3); }
+.coaching-form-feedback { margin-block: var(--space-3); padding: var(--space-3); border-inline-start: 3px solid currentColor; }
+.coaching-form-feedback ul { margin-block: .4rem 0; }
+.coaching-editor dialog {
+  max-width: min(30rem, calc(100% - 2rem));
+  padding: var(--space-5);
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+}
+.coaching-editor dialog::backdrop { background: var(--dialog-backdrop); }
+.coaching-editor dialog p { margin-block: var(--space-3); }
+.coaching-record-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+  max-width: 55rem;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+}
+.coaching-record-meta dt { font: var(--type-form-label); }
+.coaching-record-meta dd { margin: .25rem 0 0; color: var(--text-secondary); white-space: pre-line; }
+@media (max-width: 700px) {
+  .coach-profile-hero, .coaching-columns { grid-template-columns: minmax(0, 1fr); }
+  .coach-profile-hero .coach-image { min-height: clamp(15rem, 65vw, 28rem); }
+  .coaching-columns { gap: 0; }
+  .coaching-columns > aside { border-inline-start: 0; padding-inline-start: 0; }
+  .coaching-qualification { grid-template-columns: minmax(0, 1fr); }
+  .coaching-table :is(th, td) { padding-inline: .5rem; }
+  .coaching-page { padding-bottom: var(--space-7); }
+}

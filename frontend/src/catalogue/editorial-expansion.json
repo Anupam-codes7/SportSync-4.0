@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "cricket", "name": "Cricket", "category": "Team sports", "setting": "Outdoor", "format": "Team",
+    "image": "/media/cricket-spotlight.webp", "imageAlt": "Mithali Raj batting for India against England at Truro",
+    "line": "Read the delivery.", "summary": "Bat, bowl and field across practice nets and match formats.",
+    "description": "Cricket teams take turns batting and fielding. Batters score runs while bowlers and fielders work to take wickets and limit scoring. Formats include T20, one-day and multi-day cricket. Start with underarm feeds and a soft practice ball before moving to hard-ball nets. Batting and fielding practise timing and hand–eye coordination.",
+    "equipment": ["Cricket bat", "Practice ball", "Stumps", "Helmet, pads and gloves for hard-ball practice"], "featuredOrder": 5
+  },
+  {
+    "slug": "basketball", "name": "Basketball", "category": "Team sports", "setting": "Indoor and outdoor", "format": "Team",
+    "image": "/media/basketball-spotlight.webp", "imageAlt": "Vanessa Panousis rising for a jump shot with two defenders closing in",
+    "line": "Find the open lane.", "summary": "Build your handle, your shot and your timing on the court.",
+    "description": "Basketball uses passing, dribbling and shooting to create chances at the hoop. Full-court five-on-five and half-court 3x3 use different spaces and pacing. Begin with close-range shots, bounce passes and dribbling with either hand. Small-sided games build court awareness and communication.",
+    "equipment": ["Basketball", "Court shoes", "Hoop and marked court"], "featuredOrder": 6
+  },
+  {
+    "slug": "volleyball", "name": "Volleyball", "category": "Team sports", "setting": "Indoor and outdoor", "format": "Team",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Keep the rally alive.", "summary": "Connect serve, pass and set in a sport built on teamwork.",
+    "description": "Teams exchange the ball over a net using serves, passes, sets and attacks. Indoor and beach volleyball use different surfaces and team sizes. Start with underhand serves and gentle forearm passes, then practise calling the ball so teammates know who will take it. Rallies develop reaction timing and teamwork.",
+    "equipment": ["Volleyball", "Net", "Court shoes for indoor play", "Optional knee pads"], "featuredOrder": 7
+  },
+  {
+    "slug": "hockey", "name": "Hockey", "category": "Team sports", "setting": "Indoor and outdoor", "format": "Team",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Make the next pass.", "summary": "Use stick control and movement to create space in field or indoor hockey.",
+    "description": "In field hockey, teams use curved sticks to move the ball and score. Field hockey, indoor hockey and Hockey5s use different playing spaces and rules. Start with stationary push passes and controlled dribbles before moving into small-sided games. Practice develops stick control, scanning and teamwork.",
+    "equipment": ["Hockey stick", "Hockey ball", "Shin guards", "Mouthguard", "Surface-appropriate shoes"], "featuredOrder": 8
+  },
+  {
+    "slug": "kabaddi", "name": "Kabaddi", "category": "Team sports", "setting": "Indoor and outdoor", "format": "Team",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Read the defensive line.", "summary": "Alternate attacking raids and coordinated defence in this South Asian team sport.",
+    "description": "In standard kabaddi a raider crosses into the other team's half, attempts to tag defenders and tries to return to their own half. Standard rectangular and circle variants use different formats. Begin with non-contact tagging and movement drills on a clear surface before supervised contact practice. Raiding drills develop agility and team communication.",
+    "equipment": ["Court or suitable mat", "Training clothes", "Court markings"], "featuredOrder": 9
+  },
+  {
+    "slug": "tennis", "name": "Tennis", "category": "Racquet sports", "setting": "Indoor and outdoor", "format": "Singles or doubles",
+    "image": "/media/tennis-spotlight.webp", "imageAlt": "A tennis player reaching for a forehand on a clay court",
+    "line": "Build the point.", "summary": "Explore singles and doubles through serves, groundstrokes and volleys.",
+    "description": "Players rally across a net and use placement, spin and changes of pace to build points. Hard, clay and grass courts each change how the ball bounces. Start with short-court rallies and lower-compression balls, then extend the court as control improves. Tennis practises footwork, coordination and anticipation.",
+    "equipment": ["Tennis racket", "Tennis balls", "Court shoes"], "featuredOrder": 10
+  },
+  {
+    "slug": "table-tennis", "name": "Table Tennis", "category": "Racquet sports", "setting": "Indoor", "format": "Singles or doubles",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Pick up the spin.", "summary": "Use compact strokes, quick reactions and deliberate placement at the table.",
+    "description": "Table tennis uses a light ball and short strokes over a low net. Singles and doubles share the same table, with doubles partners alternating returns. Begin with a controlled forehand and backhand exchange before adding spin or faster serves. Short rallies develop timing and reactions.",
+    "equipment": ["Table tennis bat", "Table tennis balls", "Table and net"], "featuredOrder": 11
+  },
+  {
+    "slug": "squash", "name": "Squash", "category": "Racquet sports", "setting": "Indoor", "format": "Singles or doubles",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Play off the walls.", "summary": "Use pace, length and positioning in an enclosed court.",
+    "description": "Squash players take turns returning the ball to the front wall. The other walls extend the choices available during a rally. Singles is widely played and doubles uses a dedicated format. Start with a higher-bounce beginner ball and controlled straight drives. Squash develops agile footwork and anticipation.",
+    "equipment": ["Squash racket", "Beginner squash ball", "Non-marking shoes", "Protective eyewear"], "featuredOrder": 12
+  },
+  {
+    "slug": "pickleball", "name": "Pickleball", "category": "Racquet sports", "setting": "Indoor and outdoor", "format": "Singles or doubles",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Find the soft shot.", "summary": "Rally with a paddle and perforated ball on a compact net court.",
+    "description": "Pickleball has singles and doubles formats. After the serve and return each bounce, players can volley outside the non-volley zone. Start with a short rally near the net and practise serving diagonally. The compact court rewards touch, careful positioning and communication in doubles.",
+    "equipment": ["Pickleball paddle", "Perforated pickleball", "Portable or fixed net", "Court shoes"], "featuredOrder": 13
+  },
+  {
+    "slug": "water-polo", "name": "Water Polo", "category": "Aquatics", "setting": "Indoor and outdoor", "format": "Team",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Create space in the water.", "summary": "Combine swimming, passing and team positioning in a pool.",
+    "description": "Water polo teams pass the ball and shoot at goals while moving through the water. Indoor and outdoor pools can host play when they are appropriately equipped. Beginners should be comfortable swimming and treading water before trying short passing drills in a supervised pool. The sport practises water confidence and teamwork.",
+    "equipment": ["Swimwear", "Water polo ball", "Ear-protective water polo caps", "Pool goals"], "featuredOrder": 14
+  },
+  {
+    "slug": "boxing", "name": "Boxing", "category": "Combat sports", "setting": "Indoor", "format": "Individual",
+    "image": "/media/boxing-spotlight.webp", "imageAlt": "Two boxers competing in a ring with a referee nearby",
+    "line": "Move with purpose.", "summary": "Learn stance, footwork and controlled pad drills at your own pace.",
+    "description": "Boxing combines footwork, balance, defensive movement and controlled punching. Fitness boxing, pad work and competition have different goals and equipment. Start with stance and footwork or non-contact shadowboxing before supervised pad drills. Repetition builds timing and coordination.",
+    "equipment": ["Hand wraps", "Boxing gloves", "Training shoes", "Pads or bag for drills"], "featuredOrder": 15
+  },
+  {
+    "slug": "karate", "name": "Karate", "category": "Combat sports", "setting": "Indoor", "format": "Individual or paired",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Practise with control.", "summary": "Explore basic techniques, structured forms and partner practice.",
+    "description": "Karate styles teach basic techniques, formal sequences called kata and partner practice known as kumite. Begin with stances and slow, controlled forms before progressing to supervised partner drills. Regular practice develops balance, precision and body awareness.",
+    "equipment": ["Karate gi or suitable training clothes", "Clear training floor", "Protective equipment for supervised sparring"], "featuredOrder": 16
+  },
+  {
+    "slug": "taekwondo", "name": "Taekwondo", "category": "Combat sports", "setting": "Indoor", "format": "Individual or paired",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Find balance in motion.", "summary": "Work through forms and controlled kicking drills in a Korean martial art.",
+    "description": "Taekwondo emphasises kicking, movement and distance. Poomsae are formal sequences, while kyorugi is sparring. Build stance and balance first, then use controlled target drills under supervision. Forms practise coordination and consistent movement.",
+    "equipment": ["Dobok or suitable training clothes", "Training mats", "Focus targets", "Protective equipment for supervised sparring"], "featuredOrder": 17
+  },
+  {
+    "slug": "judo", "name": "Judo", "category": "Combat sports", "setting": "Indoor", "format": "Individual or paired",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Work with balance.", "summary": "Practise grips, safe falling and controlled movement on the mat.",
+    "description": "Judo combines throwing and groundwork with an emphasis on balance and timing. Training may include formal demonstrations and supervised free practice. Learn breakfalls and basic gripping with an instructor before attempting throws. Judo practice develops coordination and movement awareness.",
+    "equipment": ["Judogi", "Judo mats", "Belt"], "featuredOrder": 18
+  },
+  {
+    "slug": "wrestling", "name": "Wrestling", "category": "Combat sports", "setting": "Indoor", "format": "Individual or paired",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Control your position.", "summary": "Develop stance, balance and positional awareness in a mat sport.",
+    "description": "Wrestling involves controlled grappling and positioning. Freestyle and Greco-Roman differ in how wrestlers may use or target the legs. Begin with stance and movement drills and progress to supervised partner practice on a suitable mat. Drills practise balance and coordination under resistance.",
+    "equipment": ["Wrestling mat", "Wrestling shoes", "Training clothes or singlet"], "featuredOrder": 19
+  },
+  {
+    "slug": "gym-fitness", "name": "Gym & Fitness", "category": "Fitness & movement", "setting": "Indoor and outdoor", "format": "Individual or group",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Build a steady routine.", "summary": "Explore strength, conditioning and mobility at a manageable pace.",
+    "description": "Gym and fitness practice spans resistance work, cardio and mobility. Begin with a small set of movements you can do comfortably, using body weight or light resistance while you learn the form. Consistent practice can build strength and stamina. Scale the exercise and equipment to your needs.",
+    "equipment": ["Training shoes", "Training mat", "Water bottle", "Optional resistance bands or light weights"], "featuredOrder": 20
+  },
+  {
+    "slug": "yoga", "name": "Yoga", "category": "Fitness & movement", "setting": "Indoor and outdoor", "format": "Individual or group",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Move with your breath.", "summary": "Explore posture, breath and balance through a practice you can adapt.",
+    "description": "Yoga traditions vary in their emphasis on posture, breathing, movement and stillness. Styles range from slow, supported practice to more continuous sequences. Start with accessible poses and adapt the range of motion or use supports as needed. Practice can develop body awareness, balance and mobility.",
+    "equipment": ["Yoga mat", "Comfortable clothes", "Optional blocks or strap"], "featuredOrder": 21
+  },
+  {
+    "slug": "gymnastics", "name": "Gymnastics", "category": "Fitness & movement", "setting": "Indoor", "format": "Individual or team",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Own the landing.", "summary": "Develop balance and body control through floor work and apparatus disciplines.",
+    "description": "Gymnastics includes artistic, rhythmic and trampoline disciplines, each with its own apparatus and skills. Begin with simple floor shapes, balance and controlled landings on a suitable surface. Learn apparatus and acrobatic skills with trained supervision. Practice develops coordination and body control.",
+    "equipment": ["Gymnastics mats", "Suitable training clothes", "Discipline-specific apparatus when supervised"], "featuredOrder": 22
+  },
+  {
+    "slug": "archery", "name": "Archery", "category": "Precision & indoor", "setting": "Indoor and outdoor", "format": "Individual or team",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "Repeat the release.", "summary": "Explore target shooting with deliberate setup and repeatable form.",
+    "description": "Target archery uses a bow and arrows at a marked range. Recurve, compound and barebow are common equipment divisions. Start at a supervised range with suitable beginner equipment and learn the range's safety signals before shooting. Practice emphasises concentration and consistent form.",
+    "equipment": ["Bow and matched arrows", "Arm guard", "Finger protection", "Suitable target and backstop"], "featuredOrder": 23
+  },
+  {
+    "slug": "chess", "name": "Chess", "category": "Precision & indoor", "setting": "Indoor", "format": "Individual",
+    "image": "/media/sport-track-artwork.webp", "imageAlt": "SportSync track graphic",
+    "line": "See the next move.", "summary": "Build a plan one move at a time in a two-player board sport.",
+    "description": "Chess players alternate moves and aim to checkmate the opposing king. Classical, rapid and blitz use different time controls. Learn how pieces move and how to avoid leaving your king in check, then play untimed games before adding a clock. Chess practice develops pattern recognition and planning.",
+    "equipment": ["Chessboard", "Complete set of pieces", "Optional chess clock"], "featuredOrder": 24
+  }
+]

@@ -1,0 +1,206 @@
+.arena-frame {
+  --arena-play-fill: #263d89;
+  --arena-play-edge: rgb(170 185 255 / 42%);
+  --arena-play-shadow: #141f50;
+  --arena-lane-tone: color-mix(in srgb, var(--kinetic-blue) 56%, var(--blue-light));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--photo-text);
+  background:
+    radial-gradient(ellipse at 79% 33%, rgb(49 91 255 / 23%), transparent 57%),
+    linear-gradient(126deg, var(--obsidian) 31%, var(--graphite-blue) 100%);
+}
+:root[data-theme='light'] .arena-frame {
+  --arena-play-fill: #3d5891;
+  --arena-play-edge: rgb(202 218 255 / 53%);
+  --arena-play-shadow: #1b2b50;
+  --arena-lane-tone: color-mix(in srgb, var(--kinetic-blue) 37%, var(--blue-light));
+}
+.kinetic-arena-background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.arena-atmosphere, .arena-floodlights, .arena-perspective { position: absolute; pointer-events: none; }
+.arena-atmosphere {
+  inset: -18% -13% -9% 24%;
+  background: radial-gradient(ellipse at 66% 47%, rgb(49 91 255 / 66%), transparent 55%),
+    radial-gradient(ellipse at 94% 81%, rgb(49 91 255 / 29%), transparent 39%);
+  opacity: .72;
+}
+.arena-floodlights {
+  inset: 0;
+  background: radial-gradient(ellipse at 77% 6%, rgb(170 185 255 / 27%), transparent 38%),
+    conic-gradient(from 154deg at 90% -14%, transparent 0deg, rgb(170 185 255 / 13%) 14deg, transparent 28deg);
+}
+.arena-perspective { inset: auto 0 0; width: 100%; height: 69%; stroke: rgb(170 185 255 / 20%); }
+.arena-frame::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: repeating-linear-gradient(117deg, transparent 0 5rem, rgb(170 185 255 / 12%) 5rem calc(5rem + 1px));
+  mask-image: linear-gradient(100deg, transparent 24%, #000 75%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(31rem, 47vw, 47rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.hero-copy { position: relative; z-index: 2; inline-size: min(54%, 43rem); container-type: inline-size; }
+.hero-copy h1 {
+  margin-block: 0 1.1rem;
+  font: 800 min(15.2cqi, 7.3rem) / .86 var(--font-display);
+  letter-spacing: -.022em;
+  text-transform: uppercase;
+}
+.hero-copy h1 .kinetic-line:last-child { color: var(--photo-highlight); }
+.hero-intro { max-inline-size: 36ch; color: var(--photo-text-secondary); font: var(--type-body-lg); }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; margin-block-start: 1.45rem; }
+.hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 2.75rem;
+  color: var(--photo-text);
+  font: var(--type-nav);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.hero-secondary:hover { color: var(--photo-highlight); }
+.arena-facts-slot { min-block-size: 2.15rem; margin-block-start: 1.4rem; }
+.arena-facts { display: flex; flex-wrap: wrap; gap: .7rem 1.75rem; margin: 0; }
+.arena-facts > div { display: grid; align-items: baseline; grid-template-columns: auto 1fr; gap: .55rem; }
+.arena-facts dt { color: var(--photo-text-secondary); font: var(--type-caption); }
+.arena-facts dd { grid-area: 1 / 1; margin: 0; color: var(--photo-text); font: 700 2.15rem / 1 var(--font-display); }
+.arena-composition {
+  position: absolute;
+  inset: 2% -2% 0 36%;
+  margin: 0;
+  pointer-events: none;
+}
+.arena-composition::before {
+  position: absolute;
+  inset: 5% -8% 0 0;
+  content: '';
+  background: radial-gradient(ellipse at 62% 51%, rgb(49 91 255 / 33%), transparent 59%);
+}
+.arena-outline {
+  position: absolute;
+  inset: 16% 1% auto auto;
+  color: var(--arena-play-fill);
+  -webkit-text-stroke: 1px var(--arena-play-edge);
+  text-shadow: .023em .027em var(--arena-play-shadow);
+  font: 800 clamp(9rem, 29vw, 28rem) / .83 var(--font-display);
+  letter-spacing: -.04em;
+}
+.hero-lanes {
+  inset: auto -9% -10% auto;
+  inline-size: 120%;
+  block-size: 75%;
+  color: var(--arena-lane-tone);
+  opacity: .78;
+}
+.arena-geometry {
+  position: absolute;
+  inset: 8% 0 auto;
+  width: 100%;
+  height: 86%;
+  overflow: visible;
+  fill: none;
+}
+.arena-orbit { stroke: rgb(170 185 255 / 30%); }
+.arena-orbit--outer { stroke: rgb(170 185 255 / 17%); stroke-dasharray: 3 5; }
+.arena-guide { stroke: var(--kinetic-blue); opacity: .58; }
+.arena-trajectory { stroke: var(--photo-highlight); stroke-width: 1.5; stroke-linecap: round; }
+.arena-athlete {
+  position: absolute;
+  inset: 0 -3% 2% 1%;
+  mask-image: linear-gradient(#000 88%, transparent);
+}
+.arena-athlete img { inline-size: 100%; block-size: 100%; object-fit: contain; object-position: center bottom; }
+.arena-composition figcaption {
+  position: absolute;
+  inset: auto 6% .8rem auto;
+  color: var(--photo-text-secondary);
+  background: var(--obsidian);
+  border-radius: var(--round-action);
+  padding: .18rem .6rem;
+  font: var(--type-caption);
+  font-size: .72rem;
+}
+/* Entrance translate and scroll transforms operate independently on each layer. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .hero-lanes { animation: arena-lines-enter 940ms var(--ease-premium) both; }
+  .arena-athlete { animation: arena-athlete-enter 650ms var(--ease-premium) both; }
+  .hero-actions .button svg { transition: transform 220ms var(--ease-premium); }
+  .hero-actions .button:is(:hover, :focus-visible) svg { transform: translate(.15rem, -.12rem); }
+}
+@keyframes arena-lines-enter { from { translate: 7% 4%; opacity: .42; } }
+@keyframes arena-athlete-enter { from { translate: .65rem .4rem; opacity: .72; } }
+
+@supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .arena-frame { view-timeline-name: --arena-exit; }
+  }
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .hero-lanes {
+      animation: arena-lines-enter 940ms var(--ease-premium) both, arena-lanes-drift linear both;
+      animation-timeline: auto, --arena-exit;
+      animation-range: normal, exit 0% exit 74%;
+    }
+    :is(.arena-outline, .arena-geometry, .arena-athlete img) {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --arena-exit;
+      animation-range: exit 0% exit 86%;
+    }
+    .arena-outline { animation-name: arena-type-drift; }
+    .arena-geometry { animation-name: arena-velocity-drift; }
+    .arena-athlete img { animation-name: arena-athlete-depth; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .hero-lanes {
+      animation: arena-lanes-mobile linear both;
+      animation-timeline: --arena-exit;
+      animation-range: exit 0% exit 82%;
+    }
+  }
+}
+@keyframes arena-lanes-drift { to { transform: translate3d(-6%, 4%, 0) scale(1.1); } }
+@keyframes arena-velocity-drift { to { transform: translate3d(-9%, 6%, 0) scale(1.08); } }
+@keyframes arena-type-drift { to { transform: translate3d(1.5%, 6%, 0); } }
+@keyframes arena-athlete-depth { to { transform: translate3d(1%, 2.5%, 0) scale(1.023); } }
+@keyframes arena-lanes-mobile { to { transform: translate3d(-3%, 2%, 0); } }
+@media (761px <= width <= 1023px) {
+  .arena-orbit--outer { display: none; }
+}
+@media (max-width: 760px) {
+  .hero-inner { min-block-size: auto; padding-block: 2.75rem 0; }
+  .hero-copy { inline-size: 100%; }
+  .hero-copy h1 { font-size: min(15.2cqi, 6.15rem); }
+  .arena-composition { position: relative; inset: auto; margin: .55rem -.75rem 0; aspect-ratio: 1.5; }
+  .arena-outline { font-size: clamp(5rem, 29vw, 13rem); inset: 11% 3% auto auto; }
+  .hero-lanes { inset: auto -4% -13% auto; inline-size: 111%; }
+  :is(.arena-perspective, .arena-orbit, .arena-guide) { display: none; }
+  .arena-frame::before {
+    background: repeating-linear-gradient(117deg, transparent 0 4rem, rgb(170 185 255 / 9%) 4rem calc(4rem + 1px));
+    mask-image: none;
+  }
+  .arena-floodlights { background: radial-gradient(ellipse at 84% 48%, rgb(170 185 255 / 15%), transparent 52%); }
+  .arena-athlete { inset: 0; mask-image: none; }
+  .arena-composition figcaption { inset-inline-end: .75rem; }
+}
+@media (max-width: 420px) {
+  .hero-actions { gap: .3rem .6rem; margin-block-start: 1rem; }
+  .hero-copy .button { min-block-size: 2.9rem; padding-inline: .75rem; font: var(--type-nav); gap: .35rem; }
+  .hero-secondary { gap: .25rem; font-size: .8125rem; }
+  .hero-secondary svg { width: 14px; }
+  .arena-facts { gap: .4rem .9rem; }
+}

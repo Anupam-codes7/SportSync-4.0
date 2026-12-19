@@ -1,0 +1,314 @@
+{
+  "list": {
+    "plans": [
+      {
+        "slug": "silver",
+        "version": 1,
+        "name": "Silver",
+        "tier": "silver",
+        "summary": "Standard membership features in the demonstration catalogue.",
+        "description": "Standard membership features in the demonstration catalogue. The amounts are provisional demonstration prices.",
+        "displayOrder": 10,
+        "appearance": "titanium-silver",
+        "isSynthetic": true,
+        "publishedAt": "2026-12-12T00:00:00+00:00",
+        "scope": {
+          "type": "venue",
+          "venue": {
+            "slug": "demo-velocity-arena",
+            "name": "Velocity Arena Demo"
+          }
+        },
+        "availability": {
+          "acceptsNewPurchases": true,
+          "checkoutEnabled": false
+        },
+        "prices": [
+          {
+            "interval": "monthly",
+            "currency": "INR",
+            "amountMinor": 99900
+          },
+          {
+            "interval": "annual",
+            "currency": "INR",
+            "amountMinor": 999900
+          }
+        ],
+        "benefits": [
+          {
+            "kind": "athlete_pass",
+            "status": "planned",
+            "name": "Digital athlete pass",
+            "description": "A future pass linked to verified membership validity.",
+            "discountBps": null
+          },
+          {
+            "kind": "member_access",
+            "status": "descriptive",
+            "name": "Standard member access",
+            "description": "Overview of the proposed standard member access category.",
+            "discountBps": null
+          },
+          {
+            "kind": "membership_history",
+            "status": "planned",
+            "name": "Membership history",
+            "description": "A future record of the member's subscription activity.",
+            "discountBps": null
+          }
+        ]
+      },
+      {
+        "slug": "gold",
+        "version": 1,
+        "name": "Gold",
+        "tier": "gold",
+        "summary": "Standard membership features with proposed facility and coaching discounts.",
+        "description": "Standard membership features with proposed facility and coaching discounts. The amounts are provisional demonstration prices.",
+        "displayOrder": 20,
+        "appearance": "championship-gold",
+        "isSynthetic": true,
+        "publishedAt": "2026-12-12T00:00:00+00:00",
+        "scope": {
+          "type": "venue",
+          "venue": {
+            "slug": "demo-velocity-arena",
+            "name": "Velocity Arena Demo"
+          }
+        },
+        "availability": {
+          "acceptsNewPurchases": true,
+          "checkoutEnabled": false
+        },
+        "prices": [
+          {
+            "interval": "monthly",
+            "currency": "INR",
+            "amountMinor": 199900
+          },
+          {
+            "interval": "annual",
+            "currency": "INR",
+            "amountMinor": 1999900
+          }
+        ],
+        "benefits": [
+          {
+            "kind": "athlete_pass",
+            "status": "planned",
+            "name": "Digital athlete pass",
+            "description": "A future pass linked to verified membership validity.",
+            "discountBps": null
+          },
+          {
+            "kind": "member_access",
+            "status": "descriptive",
+            "name": "Standard member access",
+            "description": "Overview of the proposed standard member access category.",
+            "discountBps": null
+          },
+          {
+            "kind": "membership_history",
+            "status": "planned",
+            "name": "Membership history",
+            "description": "A future record of the member's subscription activity.",
+            "discountBps": null
+          },
+          {
+            "kind": "facility_discount",
+            "status": "planned",
+            "name": "Eligible facility discount",
+            "description": "Proposed 10% discount for eligible facility bookings.",
+            "discountBps": 1000
+          },
+          {
+            "kind": "coaching_discount",
+            "status": "planned",
+            "name": "Eligible coaching discount",
+            "description": "Proposed 5% discount for eligible coaching.",
+            "discountBps": 500
+          }
+        ]
+      },
+      {
+        "slug": "platinum",
+        "version": 1,
+        "name": "Platinum",
+        "tier": "platinum",
+        "summary": "Core membership features with proposed discounts, priority booking and programme eligibility.",
+        "description": "Core membership features with proposed discounts, priority booking and programme eligibility. The amounts are provisional demonstration prices.",
+        "displayOrder": 30,
+        "appearance": "velocity-blue",
+        "isSynthetic": true,
+        "publishedAt": "2026-12-12T00:00:00+00:00",
+        "scope": {
+          "type": "venue",
+          "venue": {
+            "slug": "demo-velocity-arena",
+            "name": "Velocity Arena Demo"
+          }
+        },
+        "availability": {
+          "acceptsNewPurchases": true,
+          "checkoutEnabled": false
+        },
+        "prices": [
+          {
+            "interval": "monthly",
+            "currency": "INR",
+            "amountMinor": 349900
+          },
+          {
+            "interval": "annual",
+            "currency": "INR",
+            "amountMinor": 3499900
+          }
+        ],
+        "benefits": [
+          {
+            "kind": "athlete_pass",
+            "status": "planned",
+            "name": "Digital athlete pass",
+            "description": "A future pass linked to verified membership validity.",
+            "discountBps": null
+          },
+          {
+            "kind": "member_access",
+            "status": "descriptive",
+            "name": "Standard member access",
+            "description": "Overview of the proposed standard member access category.",
+            "discountBps": null
+          },
+          {
+            "kind": "membership_history",
+            "status": "planned",
+            "name": "Membership history",
+            "description": "A future record of the member's subscription activity.",
+            "discountBps": null
+          },
+          {
+            "kind": "facility_discount",
+            "status": "planned",
+            "name": "Eligible facility discount",
+            "description": "Proposed 20% discount for eligible facility bookings.",
+            "discountBps": 2000
+          },
+          {
+            "kind": "coaching_discount",
+            "status": "planned",
+            "name": "Eligible coaching discount",
+            "description": "Proposed 10% discount for eligible coaching.",
+            "discountBps": 1000
+          },
+          {
+            "kind": "booking_priority",
+            "status": "planned",
+            "name": "Priority booking",
+            "description": "A proposed booking privilege. Rules and eligibility are pending.",
+            "discountBps": null
+          },
+          {
+            "kind": "programme_eligibility",
+            "status": "planned",
+            "name": "Exclusive programme eligibility",
+            "description": "A proposed benefit for future eligible programmes.",
+            "discountBps": null
+          }
+        ]
+      }
+    ],
+    "count": 3,
+    "next": null,
+    "previous": null
+  },
+  "detail": {
+    "slug": "platinum",
+    "version": 1,
+    "name": "Platinum",
+    "tier": "platinum",
+    "summary": "Core membership features with proposed discounts, priority booking and programme eligibility.",
+    "description": "Core membership features with proposed discounts, priority booking and programme eligibility. The amounts are provisional demonstration prices.",
+    "displayOrder": 30,
+    "appearance": "velocity-blue",
+    "isSynthetic": true,
+    "publishedAt": "2026-12-12T00:00:00+00:00",
+    "scope": {
+      "type": "venue",
+      "venue": {
+        "slug": "demo-velocity-arena",
+        "name": "Velocity Arena Demo"
+      }
+    },
+    "availability": {
+      "acceptsNewPurchases": true,
+      "checkoutEnabled": false
+    },
+    "prices": [
+      {
+        "interval": "monthly",
+        "currency": "INR",
+        "amountMinor": 349900
+      },
+      {
+        "interval": "annual",
+        "currency": "INR",
+        "amountMinor": 3499900
+      }
+    ],
+    "benefits": [
+      {
+        "kind": "athlete_pass",
+        "status": "planned",
+        "name": "Digital athlete pass",
+        "description": "A future pass linked to verified membership validity.",
+        "discountBps": null
+      },
+      {
+        "kind": "member_access",
+        "status": "descriptive",
+        "name": "Standard member access",
+        "description": "Overview of the proposed standard member access category.",
+        "discountBps": null
+      },
+      {
+        "kind": "membership_history",
+        "status": "planned",
+        "name": "Membership history",
+        "description": "A future record of the member's subscription activity.",
+        "discountBps": null
+      },
+      {
+        "kind": "facility_discount",
+        "status": "planned",
+        "name": "Eligible facility discount",
+        "description": "Proposed 20% discount for eligible facility bookings.",
+        "discountBps": 2000
+      },
+      {
+        "kind": "coaching_discount",
+        "status": "planned",
+        "name": "Eligible coaching discount",
+        "description": "Proposed 10% discount for eligible coaching.",
+        "discountBps": 1000
+      },
+      {
+        "kind": "booking_priority",
+        "status": "planned",
+        "name": "Priority booking",
+        "description": "A proposed booking privilege. Rules and eligibility are pending.",
+        "discountBps": null
+      },
+      {
+        "kind": "programme_eligibility",
+        "status": "planned",
+        "name": "Exclusive programme eligibility",
+        "description": "A proposed benefit for future eligible programmes.",
+        "discountBps": null
+      }
+    ]
+  },
+  "notFound": {
+    "detail": "Membership plan unavailable."
+  }
+}

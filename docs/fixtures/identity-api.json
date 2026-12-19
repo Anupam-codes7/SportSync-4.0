@@ -1,0 +1,108 @@
+{
+  "anonymousSession": {
+    "user": null,
+    "csrfToken": "placeholder-masked-csrf",
+    "googleClientId": null
+  },
+  "customerSession": {
+    "user": {
+      "id": 101,
+      "email": "customer@example.test",
+      "firstName": "Asha",
+      "lastName": "Rao",
+      "emailVerified": true,
+      "status": "active",
+      "venueRoles": [],
+      "isPlatformSuperadmin": false,
+      "googleLinked": false
+    },
+    "csrfToken": "placeholder-rotated-csrf",
+    "googleClientId": null
+  },
+  "pendingSession": {
+    "user": {
+      "id": 102,
+      "email": "pending@example.test",
+      "firstName": "",
+      "lastName": "",
+      "emailVerified": false,
+      "status": "pending_verification",
+      "venueRoles": [],
+      "isPlatformSuperadmin": false,
+      "googleLinked": false
+    },
+    "csrfToken": "placeholder-rotated-csrf",
+    "googleClientId": null
+  },
+  "staffProfile": {
+    "user": {
+      "id": 103,
+      "email": "coach@example.test",
+      "firstName": "Sam",
+      "lastName": "Das",
+      "emailVerified": true,
+      "status": "active",
+      "venueRoles": [{"venueSlug": "east", "role": "coach"}],
+      "isPlatformSuperadmin": false,
+      "googleLinked": false
+    }
+  },
+  "googleBootstrap": {
+    "user": null,
+    "csrfToken": "placeholder-masked-csrf",
+    "googleClientId": "placeholder-public-client-id"
+  },
+  "googleChallenge": {"nonce": "placeholder-one-time-nonce", "expiresAt": "2030-01-01T00:05:00+00:00"},
+  "googleSession": {
+    "user": {
+      "id": 104,
+      "email": "athlete@example.test",
+      "firstName": "",
+      "lastName": "",
+      "emailVerified": true,
+      "status": "active",
+      "venueRoles": [],
+      "isPlatformSuperadmin": false,
+      "googleLinked": true
+    },
+    "csrfToken": "placeholder-rotated-csrf",
+    "googleClientId": "placeholder-public-client-id"
+  },
+  "googleVerificationRequired": {"status": 202, "body": {"status": "verification_required"}},
+  "googleConflict": {
+    "status": 409,
+    "body": {"code": "google_identity_conflict", "message": "This Google account could not be connected. Sign in to your existing account."}
+  },
+  "googleFreshProofRequired": {
+    "status": 403,
+    "body": {"code": "fresh_proof_required", "message": "Confirm your password to continue."}
+  },
+  "googleUnlinkPasswordRequired": {
+    "status": 409,
+    "body": {"code": "password_required", "message": "Add a password before disconnecting Google."}
+  },
+  "venueAccess": {"venueSlug": "east", "roles": ["coach"]},
+  "accepted": {"status": 202, "body": null},
+  "noContent": {"status": 204, "body": null},
+  "validationError": {
+    "status": 400,
+    "body": {"code": "validation_error", "message": "Check the submitted fields.", "fields": {"email": ["Enter a valid email address."]}}
+  },
+  "invalidProof": {
+    "status": 400,
+    "body": {"code": "invalid_proof", "message": "This link is invalid or expired. Request a new link."}
+  },
+  "invalidCredentials": {
+    "status": 401,
+    "body": {"code": "invalid_credentials", "message": "The email or password is incorrect."}
+  },
+  "csrfFailure": {
+    "status": 403,
+    "body": {"code": "csrf_failed", "message": "Refresh your session and try again."}
+  },
+  "rateLimited": {
+    "status": 429,
+    "headers": {"Retry-After": "120"},
+    "body": {"code": "rate_limited", "message": "Try again later."}
+  }
+}

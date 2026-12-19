@@ -1,0 +1,51 @@
+.public-pointer { display: none; }
+.site-scroll-progress { display: none; }
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-scroll-progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 -1px;
+      block-size: 2px;
+      background: var(--electric-volt);
+      pointer-events: none;
+      transform-origin: left;
+      animation: public-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes public-scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-public-motion] :is(.catalogue-header, .coaching-hero, .membership-hero, .sport-detail-hero, .equipment-hero) {
+    animation: public-heading-arrival 280ms var(--ease-premium) both;
+  }
+}
+@keyframes public-heading-arrival { from { opacity: .76; translate: 0 .35rem; } }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .public-pointer:not([hidden]) {
+    display:block; position:fixed; top:0; left:0; z-index:9; width:36px; height:36px; pointer-events:none;
+  }
+  .public-pointer:not([hidden]) .cursor-ring {
+    position:absolute; top:-13px; left:-13px; width:26px; height:26px;
+    border:1px solid var(--motion-highlight); border-radius:50%; pointer-events:none;
+    transition: width 180ms var(--ease-out), height 180ms var(--ease-out), border-color 180ms var(--ease-out);
+  }
+  .public-pointer:not([hidden]) .cursor-hub {
+    position:absolute; top:-9px; left:-9px;
+    font: var(--type-metadata); font-size:.72rem; color: var(--motion-highlight);
+    pointer-events:none; opacity:0;
+    transition: opacity 180ms var(--ease-out);
+  }
+  .public-pointer[data-cursor='sport'] .cursor-ring { top:-22px; left:-22px; width:44px; height:44px; }
+  .public-pointer[data-cursor='sport'] .cursor-hub { opacity:1; }
+  .public-pointer[data-cursor='cta'] .cursor-ring { top:-6px; left:-6px; width:12px; height:12px; border-width:2px; }
+  .public-pointer[data-cursor='media'] .cursor-ring { top:-10px; left:-10px; width:20px; height:20px; }
+  [data-interactive="cta"] > span { transform:translate(var(--pull-x,0px),var(--pull-y,0px)); transition:transform var(--motion-fast) var(--ease-out); }
+  [data-interactive] > svg:last-child { transition:transform var(--motion-fast) var(--ease-out); }
+  [data-interactive]:hover > svg:last-child { transform:translate(3px,-2px); }
+  .collection-card[data-lit]::after, .participation-grid article[data-lit]::after {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(17rem circle at var(--spot-x) var(--spot-y), rgb(49 91 255 / .18), transparent 70%);
+  }
+}

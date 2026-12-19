@@ -1,0 +1,19 @@
+.event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-4); margin-block: var(--space-4); }
+.event-card { min-width: 0; border: 1px solid var(--border-control); background: var(--surface); }
+.event-copy { display: grid; gap: var(--space-2); padding: var(--space-4); }
+.event-detail { display: grid; align-items: stretch; grid-template-columns: 1fr 1.2fr; gap: var(--space-4); margin-block: var(--space-4); }
+.event-art { position: relative; overflow: hidden; margin: 0; align-self: start; aspect-ratio: 3 / 2; background: var(--photo-bg); }
+.event-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.event-art figcaption {
+  position: absolute; right: .65rem; bottom: .65rem; padding: .35rem .6rem;
+  background: #090b10; color: #f5f5f0; font-size: .75rem;
+}
+.event-time { font-variant-numeric: tabular-nums; }
+.events-page .coaching-card { display: grid; align-content: start; gap: var(--space-2); overflow-wrap: anywhere; margin-block: var(--space-3); }
+.event-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); }
+.event-form > label { display: grid; align-content: start; min-width: 0; gap: .35rem; }
+.event-form input, .event-form select, .event-form textarea { min-width: 0; max-width: 100%; }
+.event-form .event-span { grid-column: 1 / -1; }
+.event-ops { display: grid; gap: var(--space-3); }
+.event-ops details > summary { color: var(--link); cursor: pointer; }
+@media (max-width: 760px) { .event-detail { grid-template-columns: minmax(0, 1fr); } }

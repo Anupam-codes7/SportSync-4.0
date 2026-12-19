@@ -1,0 +1,47 @@
+.brand-specimen { padding-block: var(--space-8); }
+.specimen-intro { display: grid; gap: var(--space-3); }
+.specimen-intro > p:last-child { color: var(--text-secondary); max-width: var(--measure-body); }
+.specimen-section { display: grid; gap: var(--space-4); margin-block-start: var(--space-7); }
+.specimen-section > h2 { font: var(--type-h3); }
+.specimen-lockups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-3); }
+.specimen-tile {
+  margin: 0;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--round-card);
+}
+.specimen-primary, .specimen-lockups figure { display: grid; align-content: center; gap: var(--space-3); }
+.specimen-on-dark { background: var(--carbon); color: var(--chalk-white); }
+.specimen-on-light { background: var(--pure-white); color: var(--obsidian); }
+.specimen-assets, .specimen-reveal, .specimen-nav, .specimen-actions, .specimen-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.specimen-assets { align-items: end; }
+.specimen-mark-size { display: grid; justify-items: center; gap: var(--space-2); margin: 0; }
+.specimen-mark-size figcaption, .specimen-lockups figcaption { font: var(--type-caption); }
+.specimen-app-icon { border-radius: var(--round-control); }
+.specimen-reveal .brand { --brand-compact-size: 2.5rem; }
+.specimen-nav { justify-content: space-between; padding-bottom: var(--space-4); border-bottom: var(--stroke-thin) solid var(--border-subtle); }
+.specimen-nav nav { display: flex; gap: var(--space-3); color: var(--link); }
+.specimen-actions, .specimen-swatches { margin-top: var(--space-4); }
+.specimen-swatch { padding: var(--space-2) var(--space-3); border-radius: var(--round-control); font: var(--type-caption); }
+.specimen-swatch--primary { color: var(--action-on-primary); background: var(--action-primary); }
+.specimen-swatch--accent { color: var(--brand-secondary); background: var(--surface-elevated); }
+.specimen-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-3); margin-bottom: 0; }
+.specimen-metrics > div { container-type: inline-size; padding: var(--space-3); background: var(--surface-elevated); border-radius: var(--round-control); }
+.specimen-metrics dd { margin: var(--space-2) 0 0; }
+.specimen-metrics .type-scoreboard { font-size: clamp(1.15rem, 19cqi, 2.35rem); white-space: nowrap; }
+.specimen-inter { font-family: var(--font-interface); font-variant-numeric: tabular-nums; }
+.specimen-types { margin: 0; }
+.specimen-types > div { display: grid; grid-template-columns: minmax(8rem, .18fr) minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding-block: var(--space-4); border-bottom: var(--stroke-thin) solid var(--border-subtle); }
+.specimen-types dt { color: var(--text-secondary); }
+.specimen-types dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 650px) {
+  .specimen-lockups, .specimen-types > div { grid-template-columns: minmax(0,1fr); }
+  .specimen-types > div { row-gap: var(--space-1); }
+}

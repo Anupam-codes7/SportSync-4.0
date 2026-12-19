@@ -1,0 +1,116 @@
+/* Shared editorial framing for public and operational entry points. */
+.interior-route {
+  min-block-size: calc(100svh - var(--site-nav-min-height) - var(--stroke-thin));
+  --interior-rule: color-mix(in srgb, var(--brand-primary) 30%, var(--border-subtle));
+}
+.interior-route :is(.catalogue-header, .facility-intro, .coaching-hero, .report-header) {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: clamp(1rem, 3.6vw, 3rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--round-card);
+  background: var(--surface);
+}
+.interior-route .facility-intro { display: block; }
+.interior-route :is(.catalogue-header, .facility-intro)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: repeating-linear-gradient(126deg, transparent 0 1.3rem, var(--interior-rule) 1.3rem calc(1.3rem + 1px));
+  mask-image: linear-gradient(90deg, transparent 45%, #000);
+  opacity: .55;
+}
+.interior-route :is(.catalogue-header, .facility-intro, .coaching-hero, .report-header) h1 {
+  font: 800 clamp(2.45rem, 5.6vw, 5.45rem) / 1 var(--font-display);
+  margin-block: .35rem .4rem;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.interior-route .catalogue-intro { margin: 0; color: var(--text-secondary); max-width: var(--measure-body); }
+.interior-route :is(.catalogue-filters, .facility-filter-panel, .coaching-filters) {
+  border-radius: var(--round-card);
+  padding: clamp(.8rem, 2.5vw, 1.45rem);
+  transition: border-color var(--motion-fast) var(--ease-out);
+}
+.interior-route :is(.catalogue-filters, .facility-filter-panel, .coaching-filters):focus-within { border-color: var(--border-control); }
+.interior-route :is(.catalogue-filters, .facility-filter-panel, .coaching-filters) label { min-inline-size: 0; }
+
+.interior-route :is(.facility-detail-hero, .member-detail-heading, .sport-detail-hero, .booking-hero) {
+  border-radius: var(--round-card);
+}
+.interior-route :is(.facility-detail-copy, .member-detail-heading) h1 { line-height: 1; }
+.interior-route :is(.facility-section-heading, .facility-information) h2 { font: var(--type-h3); }
+.interior-route .booking-hero h1 {
+  font: 800 clamp(2.1rem, 3.8vw, 3.6rem) / 1 var(--font-display);
+  margin-block: .4rem .8rem;
+}
+.interior-route .booking-hero-copy { padding: clamp(.85rem, 2.5vw, 1.8rem); }
+.interior-route .booking-hero .facility-photo { min-block-size: clamp(10.5rem, 20vw, 18rem); }
+.interior-route :is(.facility-notice, .coaching-message, .reservation-alert) { overflow-wrap: anywhere; }
+.interior-route :is(.facility-notice, .coaching-message) {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start-color: var(--brand-primary);
+  border-radius: var(--round-card);
+  padding: clamp(.8rem, 2vw, 1.3rem);
+  min-block-size: 0;
+}
+.interior-route :is(.coaching-table-frame, .commerce-table-scroll, .member-table-scroll) {
+  max-inline-size: 100%;
+  background: var(--surface);
+  border-radius: var(--round-card);
+  overscroll-behavior-inline: contain;
+}
+.interior-route :is(.coaching-table-frame, .commerce-table-scroll, .member-table-scroll) thead { background: var(--surface-elevated); }
+.interior-route :is(.coaching-table-frame, .commerce-table-scroll) tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-elevated) 42%, var(--surface)); }
+.interior-route :is(.coaching-table-frame, .commerce-table-scroll) :is(th, td) { line-height: var(--leading-body); }
+.interior-route :is(.coaching-table-frame, .commerce-table-scroll) th { font: var(--type-form-label); }
+.interior-route :is(.coaching-table-frame, .commerce-table-scroll) td { font-variant-numeric: tabular-nums; }
+.interior-route :is(dialog.training-dialog, dialog.equipment-dialog, dialog.cancellation-dialog) {
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  border-radius: var(--round-card);
+  overflow: auto;
+}
+.interior-route dialog::backdrop { background: var(--dialog-backdrop); }
+.interior-route .analytics-page .report-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-elevated) 48%, transparent); }
+.interior-route .analytics-page .report-table :is(th, td) { padding-inline: clamp(.25rem, 1vw, .75rem); }
+.interior-route .booking-review-jump {
+  display: none;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: 2.75rem;
+  margin-block-start: .55rem;
+  font: var(--type-nav);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.interior-route .booking-summary { inset-block-start: calc(var(--site-nav-min-height) + var(--space-4)); scroll-margin-block-start: calc(var(--site-nav-min-height) + var(--space-4)); }
+.interior-route .booking-summary[data-review] { border-color: var(--selected-indicator); }
+.interior-route .booking-slots button[aria-pressed='true'] { outline: 1px solid var(--selected-indicator); outline-offset: -3px; }
+.interior-route .booking-slots button[aria-pressed='true']:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .interior-route .booking-review-jump { display: inline-flex; }
+  .interior-route .booking-hero .facility-photo { min-block-size: clamp(8rem, 31vw, 11rem); }
+  .interior-route :is(.catalogue-header, .coaching-hero, .report-header) .button { min-block-size: 2.75rem; padding-block: .5rem; }
+  .interior-route :is(.catalogue-header, .facility-intro)::after { display: none; }
+}
+.interior-route :is(.catalogue-header, .facility-intro, .coaching-hero, .report-header) h1 { text-wrap: balance; }
+.interior-route :is(.catalogue-header, .facility-intro, .coaching-hero) :is(.catalogue-intro, h1 + p) { text-wrap: pretty; }
+.interior-route .booking-slots button:not(:disabled):active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  .interior-route .booking-slots button:not(:disabled):active { transform: none; }
+}
+@media print {
+  .interior-route { background: transparent; }
+  .interior-route :is(.report-table, .coaching-table, .commerce-table-scroll table) tbody tr:nth-child(even) { background: transparent; }
+}

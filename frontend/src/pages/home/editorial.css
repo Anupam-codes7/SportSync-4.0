@@ -1,0 +1,257 @@
+/* Public homepage compositions. The geometry stays outside carousel and control transforms. */
+.sport-geometry {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero-copy h1 .kinetic-line > span { animation: none; }
+.hero-intro, .landing-intro { text-wrap: pretty; }
+.landing-heading h2 { text-wrap: balance; }
+.hero-inner { padding-block-start: clamp(2.5rem, 5.6vw, 5.5rem); }
+.hero .arena-facts { padding-block-start: .45rem; border-block-start: 1px solid var(--photo-track); }
+.hero .arena-facts-slot { max-inline-size: 26rem; min-block-size: 2.9rem; }
+.hero + .volt-strip { box-shadow: inset 0 2px var(--obsidian); }
+
+.ecosystem-band, #home-sports { --sports-transition-inset: var(--space-7); }
+.ecosystem-band { padding-block-end: var(--sports-transition-inset); }
+#home-sports {
+  --sports-stage-height: clamp(17rem, 27vw, 25rem);
+  padding-block-start: var(--sports-transition-inset);
+}
+.ecosystem-band .landing-choices > button { justify-content: start; text-align: start; }
+.ecosystem-band .landing-choices > button > svg { color: var(--link); }
+.ecosystem-band .landing-choices > button[aria-pressed='true'] > svg { color: currentColor; }
+.ecosystem-band .journey-route li {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand-primary) 9%, transparent), transparent 65%), var(--surface);
+}
+
+.sport-carousel-editorial {
+  overflow: clip;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .75fr);
+}
+.sport-editorial-copy { position: relative; isolation: isolate; overflow: clip; }
+.sport-readout-geometry {
+  inset: auto -.5rem -.65rem auto;
+  inline-size: min(72%, 20rem);
+  block-size: 68%;
+  color: var(--brand-primary);
+  opacity: .23;
+  z-index: -1;
+}
+.sports-gallery-placeholder { min-block-size: calc(var(--sports-stage-height) + 4.2rem); }
+.facility-placeholder { min-block-size: clamp(29rem, 44vw, 42rem); }
+.facility-editorial { border-radius: var(--round-card); overflow: clip; }
+.landing-facility-photo { position: relative; isolation: isolate; min-block-size: 0; }
+.landing-facility-photo .landing-image { aspect-ratio: 16 / 10; }
+.facility-photo-geometry {
+  inline-size: 36%;
+  block-size: 29%;
+  inset: auto .4rem .9rem auto;
+  color: var(--chalk-white);
+  opacity: .7;
+}
+.landing-facility-photo figcaption { z-index: 1; }
+.facility-editorial-copy { background: color-mix(in srgb, var(--surface-elevated) 55%, var(--background)); }
+.booking-story { padding: clamp(.85rem, 2.4vw, 1.8rem); border: 1px solid var(--border-subtle); border-radius: var(--round-card); }
+.booking-story .landing-choices[data-variant='step']::before { background: linear-gradient(90deg, var(--border-control), var(--brand-primary)); }
+
+.home-tagline {
+  overflow: clip;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 82% 40%, var(--graphite-blue), transparent 70%), var(--obsidian);
+  color: var(--chalk-white);
+  border-block: 1px solid var(--photo-track);
+}
+.home-tagline-inner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  min-block-size: clamp(24rem, 43vw, 39rem);
+  padding-block: clamp(2.8rem, 5vw, 4.8rem);
+}
+.home-tagline h2 {
+  font: 800 clamp(2.8rem, 7.4vw, 7rem) / .9 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+.tagline-line { display: block; }
+.tagline-line:last-child { color: var(--electric-volt); font-style: italic; }
+.tagline-lanes {
+  inset: 0 -9% auto auto;
+  inline-size: 80%;
+  block-size: 100%;
+  color: var(--blue-light);
+  opacity: .34;
+  z-index: -1;
+}
+.manifesto-film { position: relative; align-self: center; min-inline-size: 0; margin: 0; }
+.manifesto-film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--round-card);
+  background: var(--graphite-blue);
+}
+.manifesto-film-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--kinetic-blue) 13%, transparent), transparent 50%);
+}
+.manifesto-film-frame :is(img, video) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+.manifesto-film-frame video { opacity: 0; }
+.manifesto-film-frame video[data-playing='true'] { opacity: 1; }
+.manifesto-film figcaption { padding-block: var(--space-2); color: var(--photo-text-secondary); font: var(--type-caption); }
+.manifesto-film-control {
+  position: absolute;
+  inset: auto var(--space-2) var(--space-2) auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--photo-control-border);
+  border-radius: var(--round-action);
+  background: var(--obsidian);
+  color: var(--chalk-white);
+  font: var(--type-caption);
+  cursor: pointer;
+}
+.manifesto-film-control:hover { border-color: var(--electric-volt); }
+.manifesto-film-control:focus-visible { outline-color: var(--electric-volt); }
+
+.training-story .coaching-image { border-radius: var(--round-card); }
+.training-story .training-carousel { background: linear-gradient(150deg, var(--surface-elevated), var(--surface)); }
+.membership-home { --pass-stage-gutter: clamp(.9rem, 3.1vw, 3.4rem); }
+.pass-stage { position: relative; isolation: isolate; padding: var(--pass-stage-gutter); container-type: inline-size; }
+.pass-orbit {
+  inset: -4% -4%;
+  inline-size: 108%;
+  block-size: 108%;
+  color: var(--selected-indicator);
+  opacity: .57;
+  z-index: -1;
+}
+.pass-stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--pass-stage-gutter) + .65rem) calc(var(--pass-stage-gutter) + .35rem)
+    calc(var(--pass-stage-gutter) - .6rem) calc(var(--pass-stage-gutter) + .35rem);
+  background: var(--graphite-blue);
+  border-radius: var(--round-card);
+  border: 1px solid var(--blue-light);
+  transform: rotate(-5deg);
+}
+.sample-pass { max-inline-size: 100%; }
+.sample-pass > p { font-size: min(14cqi, 4.4rem); line-height: .96; }
+.membership-plan-stage { min-block-size: 10.5rem; }
+
+.participation-geometry {
+  inset: .45rem .5rem auto auto;
+  inline-size: 32%;
+  block-size: 38%;
+  color: var(--chalk-white);
+  opacity: .65;
+}
+.track-story li { padding-inline: .45rem; }
+.track-story li:nth-child(even) { background: color-mix(in srgb, var(--brand-primary) 6%, transparent); }
+
+.club-journeys {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(.9rem, 2.8vw, 2.4rem);
+}
+.club-journeys > article { min-inline-size: 0; border: 1px solid var(--border-subtle); border-radius: var(--round-card); }
+.club-journeys h3 { font: var(--type-display-md); text-wrap: balance; text-transform: uppercase; margin-block: .22rem .55rem; }
+.club-journeys p:not(.landing-meta) { color: var(--text-secondary); max-inline-size: 55ch; text-wrap: pretty; }
+.athlete-journey { background: var(--surface); overflow: clip; }
+.athlete-journey .landing-image { aspect-ratio: 6 / 5; }
+.athlete-journey > div, .owner-journey { padding: clamp(1rem, 3vw, 2rem); }
+.athlete-journey .text-link { margin-block-start: .65rem; }
+.club-profile-preview {
+  margin-block-start: .8rem;
+  padding: .8rem 1rem;
+  background: var(--background);
+  border: 1px solid var(--border-subtle);
+  border-radius: max(0px, calc(var(--round-card) - .45rem));
+}
+.club-profile-preview h4 { font: var(--type-h4); }
+.club-profile-preview p + p { margin-block-start: .3rem; }
+.owner-journey { background: var(--surface-elevated); }
+.owner-journey .landing-actions { margin-block: 1.1rem 1.5rem; }
+.owner-journey .operations-copy h4 { font: var(--type-h4); }
+.owner-journey .operations-preview { margin-block-start: 1rem; }
+
+.next-move > .wrap { position: relative; isolation: isolate; }
+.next-move-lanes {
+  inset: -2rem 0 auto auto;
+  inline-size: min(58%, 40rem);
+  block-size: clamp(6rem, 16vw, 13rem);
+  color: var(--brand-primary);
+  opacity: .32;
+  z-index: -1;
+}
+.site-footer--arena .arena-footer-nav { flex: 1; max-inline-size: 44rem; }
+.arena-footer-nav > div { min-inline-size: 0; display: grid; align-content: start; }
+.arena-footer-nav h2 { color: var(--text-secondary); font: var(--type-metadata); text-transform: uppercase; margin-block-end: .45rem; }
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-tagline { view-timeline-name: --editorial-tagline; }
+    .tagline-word {
+      animation: tagline-illuminate var(--ease-premium) both;
+      animation-timeline: --editorial-tagline;
+      animation-range: entry var(--word-start) entry calc(var(--word-start) + 18%);
+    }
+    .tagline-lanes {
+      animation: tagline-trajectory var(--ease-premium) both;
+      animation-timeline: --editorial-tagline;
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+@keyframes tagline-illuminate { from { color: var(--steel-grey); } }
+@keyframes tagline-trajectory { from { opacity: .14; transform: translateX(8%); } }
+
+@media (max-width: 1100px) {
+  .ecosystem-band, #home-sports { --sports-transition-inset: var(--space-6); }
+}
+@media (max-width: 760px) {
+  .hero-inner { padding-block: 1.75rem 0; }
+  .arena-composition { aspect-ratio: 1.46; margin-block-start: .25rem; }
+  .arena-athlete { inset: 0 -4% 0; }
+  .ecosystem-band, #home-sports { --sports-transition-inset: var(--space-5); }
+  #home-sports { --sports-stage-height: clamp(14rem, 47vw, 19rem); }
+  .sport-carousel-editorial { grid-template-columns: minmax(0, 1fr); }
+  .sports-gallery-placeholder { min-block-size: calc(var(--sports-stage-height) + 12rem); }
+  .facility-placeholder { min-block-size: 37rem; }
+  .home-tagline-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .tagline-lanes { inline-size: 100%; inset-inline-end: -24%; }
+  .membership-plan-stage { min-block-size: 25rem; }
+  .club-journeys { grid-template-columns: minmax(0, 1fr); }
+  .athlete-journey .landing-image { aspect-ratio: 16 / 9; }
+  .site-footer--arena .footer-inner { flex-direction: column; align-items: stretch; }
+  .site-footer--arena .arena-footer-nav { flex: none; inline-size: 100%; }
+}
+@media (max-width: 420px) {
+  .home-tagline h2 { font-size: clamp(2.18rem, 10.3vw, 2.85rem); }
+  .pass-orbit { inset: -2% 0; inline-size: 100%; block-size: 104%; }
+  .site-footer--arena .arena-footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .8rem; }
+}
+@media (forced-colors: active) {
+  .tagline-word { animation: none; color: CanvasText; }
+}

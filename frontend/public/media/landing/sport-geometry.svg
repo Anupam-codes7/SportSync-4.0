@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="lanes" viewBox="0 0 800 480">
+    <path d="M-28 467C152 456 222 258 392 231S661 257 822 68M-25 430C143 419 212 225 382 198S654 224 816 37M-22 393C135 382 201 192 372 165S647 191 810 6M-19 356C125 345 191 159 362 132S640 158 804-25M-16 319C116 308 180 126 352 99S633 125 798-56"/>
+    <path opacity=".55" d="m195 316 25 29m-4-59 24 30m-2-58 22 31m282-128 14 34m12-35 13 33m13-36 13 32"/>
+  </symbol>
+  <symbol id="court" viewBox="0 0 360 220">
+    <path d="M22 23h316v174H22zM22 43h316M22 177h316M56 43v134m248-134v134M180 23v174M107 43v134m146-134v134M22 110h158m0 0h158"/>
+    <path opacity=".55" stroke-dasharray="3 5" d="M12 110h336M180 10v200"/>
+  </symbol>
+  <symbol id="pitch" viewBox="0 0 360 220">
+    <path d="M22 23h316v174H22zM180 23v174M22 59h60v102H22m316-102h-60v102h60M22 83h24v54H22m316-54h-24v54h24M82 86a32 32 0 0 1 0 48m196-48a32 32 0 0 0 0 48"/>
+    <circle cx="180" cy="110" r="32"/>
+  </symbol>
+  <symbol id="hoops" viewBox="0 0 360 220">
+    <path d="M22 22h316v176H22zM180 22v176M22 78h69v64H22m316-64h-69v64h69M22 39h24a73 73 0 0 1 0 142H22m316-142h-24a73 73 0 0 0 0 142h24M91 78a32 32 0 0 1 0 64m178-64a32 32 0 0 0 0 64"/>
+    <circle cx="180" cy="110" r="24"/>
+    <circle cx="40" cy="110" r="5"/><circle cx="320" cy="110" r="5"/>
+  </symbol>
+  <symbol id="pool" viewBox="0 0 360 220">
+    <path d="M22 23h316v174H22zM22 52h316M22 81h316M22 110h316M22 139h316M22 168h316"/>
+    <path opacity=".65" stroke-dasharray="6 5" d="M46 38h268M46 67h268M46 96h268M46 125h268M46 154h268M46 183h268"/>
+  </symbol>
+  <symbol id="oval" viewBox="0 0 360 220">
+    <rect x="20" y="30" width="320" height="160" rx="80"/>
+    <rect x="33" y="43" width="294" height="134" rx="67"/>
+    <rect x="46" y="56" width="268" height="108" rx="54"/>
+    <rect x="59" y="69" width="242" height="82" rx="41"/>
+    <path opacity=".55" d="M193 30v39m9-39v39m9-39v39m9-39v39"/>
+  </symbol>
+  <symbol id="orbit" viewBox="0 0 620 360">
+    <ellipse cx="310" cy="180" rx="292" ry="119" transform="rotate(-16 310 180)"/>
+    <ellipse cx="310" cy="180" rx="269" ry="102" transform="rotate(-16 310 180)" opacity=".62" stroke-dasharray="3 6"/>
+    <path d="M92 103h24m-12-12v24m419 112h24m-12-12v24M303 15h14m-7-7v14m-7 316h14m-7-7v14" opacity=".68"/>
+  </symbol>
+</svg>

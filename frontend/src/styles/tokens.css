@@ -1,0 +1,273 @@
+:root {
+  /* Kinetic Blue and Volt primitives */
+  --obsidian: #090B10;
+  --carbon: #11151D;
+  --graphite-blue: #1B2230;
+  --kinetic-blue: #315BFF;
+  --electric-volt: #D1FF3D;
+  --chalk-white: #F5F5F0;
+  --steel-grey: #9CA6B5;
+  --graphite-grey: #2B3442;
+  --pure-white: #ffffff;
+  --light-panel: #e9edf6;
+  --light-ink: #434d5f;
+  --light-border: #d2d8e4;
+  --blue-ink: #253c9b;
+  --blue-light: #aab9ff;
+  --round-action: 999px;
+
+  /* Typography families and roles */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-interface: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-metadata: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --font-size-label: .875rem;
+  --font-weight-label: 650;
+  --font-weight-action: 750;
+  --leading-display: .94;
+  --leading-body: 1.55;
+  --tracking-display: -.018em;
+  --tracking-heading: -.01em;
+  --tracking-wordmark: -.017em;
+  --tracking-eyebrow: .105em;
+  --tracking-metadata: .025em;
+  --tracking-scoreboard: -.035em;
+  --measure-body: 62ch;
+  --measure-intro: 39ch;
+  --size-display-xl: clamp(4.3rem, 10.7vw, 10rem);
+  --type-display-xl: 800 var(--size-display-xl) / .83 var(--font-display);
+  --type-display-lg: 800 clamp(3.55rem, 9vw, 8.5rem) / .92 var(--font-display);
+  --type-display-md: 800 clamp(2.65rem, 5.9vw, 5.25rem) / var(--leading-display) var(--font-display);
+  --type-h1: 800 clamp(3.15rem, 9vw, 8.5rem) / .92 var(--font-display);
+  --type-h2: 700 clamp(2.4rem, 5vw, 4.8rem) / .96 var(--font-display);
+  --type-h3: 700 clamp(1.75rem, 3.8vw, 3.125rem) / .98 var(--font-display);
+  --type-h4: 700 clamp(1.45rem, 2vw, 1.75rem) / 1.05 var(--font-display);
+  --type-body-lg: 400 clamp(1rem, 1.45vw, 1.16rem) / var(--leading-body) var(--font-interface);
+  --type-body: 400 1rem / var(--leading-body) var(--font-interface);
+  --type-body-sm: 400 .9375rem / 1.5 var(--font-interface);
+  --type-nav: var(--font-weight-label) var(--font-size-label) / 1.35 var(--font-interface);
+  --type-button: var(--font-weight-action) 1rem / 1.35 var(--font-interface);
+  --type-form-label: 700 var(--font-size-label) / 1.4 var(--font-interface);
+  --type-form-helper: 400 var(--font-size-label) / 1.5 var(--font-interface);
+  --type-caption: 500 var(--font-size-label) / 1.4 var(--font-interface);
+  --type-eyebrow: var(--font-weight-action) var(--font-size-label) / var(--leading-body) var(--font-interface);
+  --type-metadata: 500 var(--font-size-label) / 1.45 var(--font-metadata);
+  --type-numeric: var(--font-weight-label) 1rem / 1.35 var(--font-interface);
+  --type-scoreboard: 500 clamp(1.65rem, 3.25vw, 2.75rem) / 1.05 var(--font-metadata);
+  --type-footer: 500 .9375rem / 1.5 var(--font-interface);
+  --size-card-title: clamp(2rem, 4.6vw, 3.25rem);
+  --size-card-title-compact: clamp(1.45rem, 7vw, 2.4rem);
+  --type-card-title: 700 var(--size-card-title) / .94 var(--font-display);
+  --type-card-title-compact: 700 var(--size-card-title-compact) / .94 var(--font-display);
+  --type-ticker: italic 800 clamp(1.35rem, 3vw, 2rem) / 1 var(--font-display);
+  --type-wordmark: italic 800 2.25rem / 1 var(--font-display);
+  --size-wordmark-nav: 1.6rem;
+  --type-wordmark-nav: italic 800 var(--size-wordmark-nav) / 1 var(--font-display);
+  --type-wordmark-footer: italic 800 1.7rem / 1 var(--font-display);
+  --brand-nav-mark: 2.25rem;
+  --type-section-feature: 800 clamp(2.65rem, 5.55vw, 5.75rem) / 1.04 var(--font-display);
+  --section-copy-gap: clamp(.65rem, 1.35vw, 1.15rem);
+
+  /* Spacing, borders and motion */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+  --round-control: .35rem;
+  --round-card: .65rem;
+  --stroke-thin: 1px;
+  --stroke-accent: 2px;
+  --focus-gap: 4px;
+  --page-width: 87rem;
+  --gutter: clamp(1rem, 4.6vw, 5rem);
+  --layer-base: 0;
+  --layer-content: 1;
+  --layer-header: 5;
+  --layer-skip: 10;
+  --layer-dialog: 20;
+  --layer-tooltip: 30;
+  --ease-out: cubic-bezier(.2,.65,.25,1);
+  --motion-fast: 160ms;
+  --motion-section: 620ms;
+  --motion-response: 240ms;
+  --motion-stagger: 90ms;
+  --ease-premium: cubic-bezier(.16, 1, .3, 1);
+  --motion-photo-hover: 550ms;
+  --motion-ticker: 32s;
+  --motion-brand-reveal: 340ms;
+
+  /* Cinematic surfaces stay intentionally dark in either interface theme. */
+  --volt-hover: #e0ff78;
+  --volt-pressed: #b9ed23;
+  --photo-bg: var(--obsidian);
+  --photo-panel: var(--carbon);
+  --photo-text: var(--chalk-white);
+  --photo-text-secondary: #cbd8e9;
+  --photo-highlight: var(--electric-volt);
+  --photo-on-highlight: var(--obsidian);
+  --photo-control-border: #899eb8;
+  --photo-track: rgb(49 91 255 / 45%);
+  --photo-track-guide: rgb(49 91 255 / 55%);
+  --photo-spotlight: rgb(49 91 255 / 25%);
+  --photo-hero-scrim:
+    linear-gradient(90deg, rgb(9 11 16 / 98%) 0%, rgb(9 11 16 / 92%) 32%, rgb(9 11 16 / 66%) 52%, rgb(9 11 16 / 32%) 66%, rgb(9 11 16 / 12%) 100%),
+    linear-gradient(0deg, rgb(9 11 16 / 98%) 0%, transparent 37%);
+  --photo-hero-scrim-mobile:
+    linear-gradient(90deg, rgb(9 11 16 / 96%), rgb(9 11 16 / 78%) 70%, rgb(9 11 16 / 54%)),
+    linear-gradient(0deg, rgb(9 11 16 / 98%), transparent 49%);
+  --photo-detail-scrim:
+    linear-gradient(90deg, rgb(9 11 16 / 97%), rgb(9 11 16 / 66%) 49%, rgb(9 11 16 / 16%)),
+    linear-gradient(0deg, rgb(9 11 16 / 69%), transparent 55%);
+  --photo-detail-scrim-mobile:
+    linear-gradient(90deg, rgb(9 11 16 / 97%), rgb(9 11 16 / 78%) 62%, rgb(9 11 16 / 48%)),
+    linear-gradient(0deg, rgb(9 11 16 / 69%), transparent 55%);
+  --photo-card-scrim:
+    linear-gradient(0deg, rgb(9 11 16 / 98%) 1%, rgb(9 11 16 / 81%) 31%, transparent 76%);
+  --photo-control-shadow: 0 8px 20px rgb(0 0 0 / 25%);
+  --dialog-backdrop: rgb(9 11 16 / 62%);
+}
+
+@media (max-width: 650px) {
+  :root {
+    --size-display-xl: clamp(3.65rem, 15vw, 6.3rem);
+    --size-wordmark-nav: 1.35rem;
+    --brand-nav-mark: 1.8125rem;
+  }
+}
+
+@media (max-width: 365px) {
+  :root { --size-wordmark-nav: 1.17rem; --brand-nav-mark: 1.5rem; }
+}
+
+:root {
+  /* Dark semantic roles */
+  color-scheme: dark;
+  --background: var(--obsidian);
+  --surface: var(--carbon);
+  --surface-elevated: var(--graphite-blue);
+  --brand-primary: var(--kinetic-blue);
+  --brand-secondary: var(--blue-light);
+  --text-primary: var(--chalk-white);
+  --text-secondary: var(--steel-grey);
+  --text-muted: #8a9cb4;
+  --border-subtle: var(--graphite-grey);
+  --border-control: #7084a0;
+  --border-control-hover: var(--electric-volt);
+  --action-primary: var(--electric-volt);
+  --action-primary-hover: var(--volt-hover);
+  --action-primary-active: var(--volt-pressed);
+  --action-on-primary: var(--obsidian);
+  --action-border: transparent;
+  --link: var(--blue-light);
+  --link-hover: var(--chalk-white);
+  --selected-bg: #232d46;
+  --selected-text: var(--chalk-white);
+  --selected-indicator: var(--electric-volt);
+  --focus-ring: var(--electric-volt);
+  --focus-offset: var(--obsidian);
+  --selection-bg: var(--kinetic-blue);
+  --selection-text: var(--pure-white);
+  --status-success-bg: #152f29;
+  --status-success-text: #a0e6a7;
+  --status-success-border: #67b67d;
+  --status-warning-bg: #372814;
+  --status-warning-text: #ffd281;
+  --status-warning-border: #cf9d4b;
+  --status-error-bg: #391f2b;
+  --status-error-text: #ff9da8;
+  --status-error-border: #e5798b;
+  --status-info-bg: var(--selected-bg);
+  --status-info-text: #c1ccff;
+  --status-info-border: #8ba1ff;
+  --chart-primary: var(--kinetic-blue);
+  --chart-secondary: var(--electric-volt);
+  --chart-tertiary: #c4b5fd;
+  --motion-highlight: var(--blue-light);
+  --shadow-surface: 0 12px 25px rgb(0 0 0 / 16%);
+  --shadow-overlay: 0 18px 45px rgb(0 0 0 / 34%);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: var(--chalk-white);
+  --surface: var(--pure-white);
+  --surface-elevated: var(--light-panel);
+  --brand-primary: var(--kinetic-blue);
+  --brand-secondary: var(--blue-ink);
+  --text-primary: var(--obsidian);
+  --text-secondary: var(--light-ink);
+  --text-muted: #53657e;
+  --border-subtle: var(--light-border);
+  --border-control: #64748b;
+  --border-control-hover: var(--kinetic-blue);
+  --action-primary: var(--electric-volt);
+  --action-primary-hover: var(--volt-hover);
+  --action-primary-active: var(--volt-pressed);
+  --action-on-primary: var(--obsidian);
+  --action-border: #566c13;
+  --link: var(--blue-ink);
+  --link-hover: #17276e;
+  --selected-bg: #dfe7fa;
+  --selected-text: var(--blue-ink);
+  --selected-indicator: var(--kinetic-blue);
+  --focus-ring: var(--kinetic-blue);
+  --focus-offset: var(--pure-white);
+  --selection-bg: var(--kinetic-blue);
+  --selection-text: var(--pure-white);
+  --status-success-bg: #e5f4e9;
+  --status-success-text: #246834;
+  --status-success-border: #4d8a58;
+  --status-warning-bg: #fff0d7;
+  --status-warning-text: #755000;
+  --status-warning-border: #9c6f20;
+  --status-error-bg: #ffedf0;
+  --status-error-text: #9a2735;
+  --status-error-border: #b05562;
+  --status-info-bg: var(--light-panel);
+  --status-info-text: var(--blue-ink);
+  --status-info-border: var(--kinetic-blue);
+  --chart-primary: var(--kinetic-blue);
+  --chart-secondary: var(--blue-ink);
+  --chart-tertiary: #6941a5;
+  --motion-highlight: var(--blue-ink);
+  --shadow-surface: 0 12px 25px rgb(15 23 42 / 7%);
+  --shadow-overlay: 0 18px 45px rgb(15 23 42 / 16%);
+}
+
+:root {
+  /* Component roles follow the active interface theme. */
+  --nav-active: var(--selected-text);
+  --secondary-bg: var(--surface);
+  --secondary-hover: var(--surface-elevated);
+  --secondary-active: var(--selected-bg);
+  --secondary-text: var(--text-primary);
+  --input-bg: var(--background);
+  --input-text: var(--text-primary);
+  --input-placeholder: var(--text-muted);
+  --disabled-bg: var(--surface-elevated);
+  --disabled-text: var(--text-muted);
+  --dropdown-bg: var(--surface);
+  --dropdown-text: var(--text-primary);
+  --dropdown-border: var(--border-control);
+  --tooltip-bg: var(--surface-elevated);
+  --tooltip-text: var(--text-primary);
+  --tooltip-border: var(--border-control);
+  --dialog-bg: var(--surface);
+  --dialog-text: var(--text-primary);
+  --dialog-border: var(--border-control);
+  --chart-axis: var(--text-secondary);
+  --chart-grid: var(--border-subtle);
+  --ticker-bg: var(--surface-elevated);
+  --ticker-text: var(--link);
+}
+
+.hero, .sport-detail-hero, .sport-card {
+  --focus-ring: var(--photo-highlight);
+  --focus-offset: var(--photo-bg);
+}
+
+.hero { --action-border: transparent; }

@@ -1,0 +1,47 @@
+.member-price { display: grid; gap: .32rem; }
+.member-price-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .25rem; }
+.member-price-line strong { font: var(--type-h2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.member-price-line span, .member-tax, .member-price-unavailable { color: var(--member-muted, var(--text-secondary)); }
+.member-price-line span { font: var(--type-caption); }
+.member-tax { margin: 0; max-width: 34ch; font: 500 .8125rem / 1.38 var(--font-interface); }
+.member-price-unavailable { margin: 0; font: var(--type-body-sm); }
+.member-savings { margin: .3rem 0 0; font: var(--type-caption); color: var(--member-positive, var(--status-success-text)); }
+.member-billing { min-inline-size: 0; border: 0; margin: 0; padding: 0; }
+.member-billing-track {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: .2rem;
+  inline-size: min(100%, 16rem);
+  border: 1px solid var(--border-control);
+  border-radius: var(--round-control);
+  background: var(--surface);
+}
+.member-billing-track::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: .2rem auto .2rem .2rem;
+  width: calc(50% - .2rem);
+  border-radius: .22rem;
+  background: var(--selected-bg);
+  box-shadow: inset 0 -2px var(--selected-indicator);
+  transition: transform 220ms var(--ease-out);
+}
+.member-billing-track[data-interval='annual']::before { transform: translateX(100%); }
+.member-billing-track label { cursor: pointer; }
+.member-billing-track label span {
+  min-height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: .35rem .5rem;
+  color: var(--text-primary);
+  font: var(--type-nav);
+}
+.member-billing-track input:checked + span { color: var(--selected-text); font-weight: 750; }
+.member-billing-track input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .member-price-line { animation: member-price-in 180ms var(--ease-out); }
+  @keyframes member-price-in { from { transform: translateY(.2rem); opacity: .8; } to { transform: none; opacity: 1; } }
+}

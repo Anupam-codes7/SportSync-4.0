@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "athletics", "name": "Athletics", "category": "Track & field",
+    "setting": "Outdoor", "format": "Individual", "image": "/media/athletics.webp",
+    "imageAlt": "Sprinter running under floodlights on an outdoor track",
+    "line": "Run your own race.", "summary": "Sprints, endurance and everything between the lanes.",
+    "description": "Athletics brings running, jumping and throwing together. The track gives you a consistent surface and measured distances, so you can build speed or endurance at your own pace.",
+    "equipment": ["Running shoes", "Breathable training clothes", "Water bottle"], "featuredOrder": 1
+  },
+  {
+    "slug": "football", "name": "Football", "category": "Team sports",
+    "setting": "Outdoor", "format": "Team", "image": "/media/football.webp",
+    "imageAlt": "Footballer sprinting with the ball beneath stadium lights",
+    "line": "Own the pitch.", "summary": "Find your first touch, your rhythm and your team.",
+    "description": "Football combines movement, ball control and decision-making in a team. Small-sided games give each player frequent touches and make it easier to practise positioning and passing.",
+    "equipment": ["Surface-appropriate football boots", "Shin guards", "Water bottle"], "featuredOrder": 2
+  },
+  {
+    "slug": "badminton", "name": "Badminton", "category": "Racquet sports",
+    "setting": "Indoor", "format": "Singles or doubles", "image": "/media/badminton.webp",
+    "imageAlt": "Badminton player reaching for an overhead shot in an indoor arena",
+    "line": "Play the next shot.", "summary": "Fast rallies, precise footwork and room to play your way.",
+    "description": "Badminton rewards footwork, timing and control. Singles gives you the whole court to cover, while doubles makes positioning and communication just as important as the next shot.",
+    "equipment": ["Badminton racket", "Shuttlecocks", "Non-marking court shoes"], "featuredOrder": 3
+  },
+  {
+    "slug": "swimming", "name": "Swimming", "category": "Aquatics",
+    "setting": "Indoor", "format": "Individual", "image": "/media/swimming.webp",
+    "imageAlt": "Freestyle swimmer turning to breathe in a floodlit pool",
+    "line": "Find your flow.", "summary": "Build technique and rhythm, one length at a time.",
+    "description": "Swimming develops technique, pace and breathing in the water. A lane gives you a predictable space to practise strokes and keep track of distance.",
+    "equipment": ["Swimwear", "Goggles", "Swim cap"], "featuredOrder": 4
+  }
+]

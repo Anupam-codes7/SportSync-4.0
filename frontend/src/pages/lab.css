@@ -1,0 +1,18 @@
+.lab { padding-block: var(--space-8); }
+.lab h1 { font: var(--type-display-lg); text-transform: uppercase; margin-block: .5rem; }
+.lab h2 { font: var(--type-h3); margin-bottom: 1rem; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,28rem),1fr)); gap: var(--space-4); margin-top: 2rem; }
+.lab-demo { border: var(--stroke-thin) solid var(--border-subtle); border-radius: var(--round-card); padding: var(--space-4); background: var(--surface-elevated); overflow: hidden; }
+.lab-carousel { display: grid; position: relative; place-items: center; min-height: 18rem; perspective: 700px; touch-action: pan-y; cursor: grab; }
+.lab-carousel img { position: absolute; width: 55%; height: 70%; object-fit: cover; border-radius: var(--round-card); user-select: none; }
+.lab-controls { display: flex; justify-content: space-between; align-items: center; gap: .45rem; }
+.lab-tilt { perspective: 700px; }
+.lab-tilt > div { position: relative; overflow: hidden; border-radius: var(--round-card); aspect-ratio: 1.65; }
+.lab-tilt > div::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--spot-x,50%) var(--spot-y,50%),var(--photo-spotlight),transparent 56%); }
+.lab-tilt img { width: 100%; height: 100%; object-fit: cover; }
+.lab-tilt span { position: absolute; z-index: var(--layer-content); bottom: .65rem; left: var(--space-3); color: var(--photo-on-highlight); background: var(--photo-highlight); padding: var(--space-2); font-weight: var(--font-weight-action); }
+.lab-progress { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lab-progress button { min-height: 2.75rem; border: var(--stroke-thin) solid var(--border-control); background: var(--secondary-bg); color: var(--secondary-text); padding: .4rem .65rem; }
+.lab-progress button:not(:disabled):hover { border-color: var(--border-control-hover); }
+.lab-progress [aria-current='step'] { background: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-indicator); text-decoration: underline; text-underline-offset: .25em; }
+.lab-demo > p { margin-block: 1rem; }

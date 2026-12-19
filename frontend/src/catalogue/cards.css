@@ -1,0 +1,135 @@
+.sport-card { min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sport-card { animation: sport-card-enter 220ms var(--ease-out); }
+  @keyframes sport-card-enter {
+    from { opacity: 0; transform: translateY(.625rem); }
+    to { opacity: 1; transform: none; }
+  }
+}
+.sport-card a {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 15.5rem;
+  aspect-ratio: 1.08;
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--round-card);
+  color: var(--photo-text);
+  background: var(--photo-bg);
+}
+.sport-card img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: 65% center;
+  filter: saturate(.92);
+  transition: transform var(--motion-photo-hover) var(--ease-out), filter var(--motion-photo-hover) var(--ease-out);
+}
+.sport-card a::after {
+  position: absolute;
+  z-index: var(--layer-base);
+  content: '';
+  inset: 0;
+  background: linear-gradient(180deg, transparent 34%, rgb(9 11 16 / 68%) 62%, rgb(9 11 16 / 95%) 86%, rgb(9 11 16 / 98%) 100%);
+}
+.sport-card a:is(:hover,:focus-visible) img { transform: scale(1.05); filter: saturate(1.1); }
+.sport-card a:is(:hover,:focus-visible)::before {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-content);
+  content: '';
+  pointer-events: none;
+  box-sizing: border-box;
+  border: var(--stroke-thin) solid transparent;
+  border-top-color: var(--focus-ring);
+  border-left-color: var(--focus-ring);
+  border-radius: var(--round-card);
+  opacity: .75;
+  transition: opacity var(--motion-fast) var(--ease-out);
+}
+.sport-card a:focus-visible { outline: none; }
+.sport-card a:focus-visible::before {
+  border-color: var(--focus-offset);
+  border-top-color: var(--focus-ring);
+  border-left-color: var(--focus-ring);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sport-card a:is(:hover,:focus-visible)::before { transition: none; }
+  .sport-card a:is(:hover,:focus-visible) img { transform: none; }
+}
+.sport-card-edge { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sport-card-edge {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: var(--layer-content);
+    block-size: 3px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--motion-fast);
+  }
+  .sport-card-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    inline-size: 9rem;
+    background: linear-gradient(90deg, transparent, var(--photo-highlight), transparent);
+    transform: translateX(calc(var(--edge-x, 0px) - 50%));
+  }
+  .sport-card a[data-edge-light]:hover .sport-card-edge { opacity: 1; }
+}
+.sport-card-content {
+  container-type: inline-size;
+  position: absolute;
+  z-index: var(--layer-content);
+  inset: auto 0 0;
+  padding: 1.25rem 4rem 1.05rem 1.15rem;
+}
+.sport-card-category {
+  color: var(--photo-highlight);
+  font: var(--type-eyebrow);
+  font-size: .75rem;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.sport-card-content h3 {
+  font: var(--type-card-title);
+  font-size: clamp(1.85rem, min(var(--size-card-title), 17cqi), 2.85rem);
+  margin-top: .2rem;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.sport-card-meta {
+  margin-top: .35rem;
+  color: var(--photo-text-secondary);
+  font: var(--type-metadata);
+  font-size: .78rem;
+  letter-spacing: var(--tracking-metadata);
+}
+.sport-card-icon {
+  position: absolute;
+  right: 1.05rem;
+  bottom: 1.05rem;
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border: var(--stroke-thin) solid var(--photo-control-border);
+  border-radius: 50%;
+  color: var(--photo-highlight);
+  background: var(--photo-panel);
+  transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+}
+.sport-card a:is(:hover,:focus-visible) .sport-card-icon {
+  background: var(--photo-highlight);
+  color: var(--photo-on-highlight);
+  border-color: var(--photo-highlight);
+}
+.sport-card-artwork { display: inline-block; color: var(--photo-text-secondary); font: var(--type-caption); margin-top: .32rem; }
