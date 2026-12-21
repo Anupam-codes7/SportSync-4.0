@@ -13,7 +13,7 @@ class IdentityIngressMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-                if request.path_info == "/api/health/":
+        if request.path_info == "/api/health/":
             print(
                 "INGRESS_DIAGNOSTIC",
                 "peer=", request.META.get("REMOTE_ADDR"),
