@@ -23,7 +23,7 @@ keepalive = 5
 
 # Django owns the trusted proxy policy. Do not take WSGI path overrides from headers.
 secure_scheme_headers = {}
-forwarder_headers = []
+forwarder_headers = ""
 
 # Request targets can contain sensitive query strings. Retain process errors only.
 accesslog = None
